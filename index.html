@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photography Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Scarisbrick Visuals — Photography Field Records</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WDYT5EG89R"></script>
@@ -17,18 +20,27 @@
     </script>
 </head>
 <body class="home">
-    <header>
-        <nav>
-
-            <a href="index.html">Home</a>
+    <header class="site-header">
+        <a href="index.html" class="wordmark">
+            <span>Scarisbrick</span>
+            <span>Visual<span class="wordmark-accent">s</span></span>
+        </a>
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="site-index">
 
             <div class="nav-item has-dropdown">
 
-            <a href="#portfolio">Portfolio</a>
+            <a href="#index"><span class="idx">01</span> <span class="nav-label">Index</span></a>
 
             <div class="dropdown">
 
             <!-- GALLERY_NAV_START -->
+            <a href="my-favourites-gallery.html">My Favourites</a>
+
             <a href="all-photos-gallery.html">All Photos</a>
 
             <a href="landscapes-cityscapes-gallery.html">Landscapes and Cityscapes</a>
@@ -57,195 +69,187 @@
 
             <a href="funghi-gallery.html">Funghi</a>
 
+            <a href="paris-gallery.html">Paris</a>
+
             <a href="waterfalls-gallery.html">Waterfalls</a>
 <!-- GALLERY_NAV_END -->
             </div>
 
             </div>
 
-            <a href="#about">About Me</a>
+            <a href="#about"><span class="idx">02</span> <span class="nav-label">About</span></a>
 
+            <a href="contact.html"><span class="idx">03</span> <span class="nav-label">Contact</span></a>
 
         </nav>
-        <div class="hero">
-            <img src="images/Luskentyre%20long%20exp.jpg" alt="Hero Image" class="hero-image">
-            <div class="overlay">
-                <img src="images/Logo.png" alt="Logo" class="logo">
-                <div class="hero-badges">
-                    <div class="hero-pin" aria-label="Luskentyre Beach, Isle of Harris">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="M12 2.8c-3.6 0-6.5 2.9-6.5 6.6 0 4.8 6.5 11.8 6.5 11.8s6.5-7 6.5-11.8c0-3.7-2.9-6.6-6.5-6.6zm0 9.3a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"></path>
-                        </svg>
-                        <span class="hero-pin-label">Luskentyre Beach, Isle of Harris</span>
-                    </div>
-                    <div class="hero-exposure" aria-label="Exposure settings">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="M20 6h-3.2l-1.5-1.6a2 2 0 0 0-1.4-.6H10a2 2 0 0 0-1.4.6L7.1 6H4a2 2 0 0 0-2 2v9.5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-8 11a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"></path>
-                        </svg>
-                        <span class="hero-exposure-label">
-                            <span>ƒ/11</span>
-                            <span>120s</span>
-                            <span>14 mm</span>
-                            <span>ISO 64</span>
-                        </span>
-                    </div>
-                    <div class="hero-date" aria-label="Photo date">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="M7 3.5V5H5.5A2.5 2.5 0 0 0 3 7.5v11A2.5 2.5 0 0 0 5.5 21h13a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 18.5 5H17V3.5h-2V5H9V3.5H7zm11.5 6.5v8.5a.5.5 0 0 1-.5.5h-12a.5.5 0 0 1-.5-.5V10h13z"></path>
-                        </svg>
-                        <span class="hero-date-label">23rd September 2024</span>
-                    </div>
-                </div>
+    </header>
+    <div class="hero">
+        <img src="images/Luskentyre%20long%20exp.jpg" alt="Long exposure of the tide at Luskentyre Beach, Isle of Harris" class="hero-image">
+        <div class="hero-content">
+            <p class="hero-eyebrow">Scarisbrick Visuals — Field Records</p>
+            <h1 class="hero-title">Patience, Logged.</h1>
+            <p class="hero-subtitle">A working record of early starts, weather windows and returning to the same places until the light finally behaves.</p>
+            <div class="hero-log">
+                <span class="log-item"><span class="log-label">Loc</span> 57.86°N · Luskentyre Beach, Isle of Harris</span>
+                <span class="log-item"><span class="log-label">Exp</span> ƒ/11 · 120s · 14mm · ISO 64</span>
+                <span class="log-item"><span class="log-label">Date</span> 23 Sep 2024</span>
             </div>
         </div>
-    </header>
+    </div>
     <main>
-        <section id="portfolio">
-            <h2>Portfolio</h2>
-            <div class="portfolio-sections">
+        <section id="index">
+            <div class="section-head">
+                <span class="section-index">Index / 01</span>
+                <h2>The Archive</h2>
+            </div>
+            <div class="field-grid">
             <!-- GALLERY_CARDS_START -->
-            <article class="album-card">
-                <a class="album-link" href="all-photos-gallery.html" data-images="images/18%20Pods%20at%20sunrise.jpg|images/1early%20morning%20valley.jpg|images/2nd%20batch-6.jpg|images/2nd%20batch-7.jpg|images/2nd%20batch-8.jpg|images/5%20shot%20manual%20stack-1.jpg|images/Anglesey%20(4%20of%2067).jpg|images/AnotherCityHDR-1.jpg|images/ANZ%20(20%20of%2031).jpg|images/ANZ%20(22%20of%2031).jpg|images/Apollo%20Temple-10.jpg|images/Apollo%20Temple-5.jpg|images/Asos%20in%20light.jpg|images/Athens-3.jpg|images/Athens.jpg|images/Bambrough%20Castle%20(1%20of%201).jpg|images/Bambrough%20Castle%20(13%20of%2021).jpg|images/Bambrough%20Castle%20(17%20of%2021).jpg|images/Bambrough%20Castle%20(18%20of%2021).jpg|images/Bambrough%20Castle%20(4%20of%2021).jpg|images/Beach%20Huts%20(1%20of%201).jpg|images/Bees-2.jpg|images/bees-5.jpg|images/Bird-2.jpg|images/Bird-3.jpg|images/Bird-4.jpg|images/Bird-8.jpg|images/Birds%20St%20Aidans-9.jpg|images/Black%20and%20White%20final%20(1%20of%201).jpg|images/Bluebellslighter%20(1%20of%201).jpg|images/Bowness%20Bay%20(1%20of%201).jpg|images/Bowness%20Bay_cropped%20(1%20of%201).jpg|images/Bunch%20of%20fungi%20(1%20of%201)-3.jpg|images/Bunch%20of%20fungi%20(1%20of%201)-4.jpg|images/Catamaran%20(2%20of%204).jpg|images/Chi%20Town%20(2%20of%2023).jpg|images/Chi%20Town%20(20%20of%2023).jpg|images/Chi%20Town%20(22%20of%2023).jpg|images/Chi%20Town%20(3%20of%2023).jpg|images/Chi%20Town%20(5%20of%2023).jpg|images/Chicago%20Sign%20(1%20of%201).jpg|images/Chris.jpg|images/Close%20up%20cement%20works.jpg|images/close%20up%20horshoe%20(1%20of%201).jpg|images/Day2%20(18%20of%2039).jpg|images/Day2%20(3%20of%2039).jpg|images/Day2%20Terry%20(2%20of%202).jpg|images/Derwentwater-3.jpg|images/Derwentwater-6.jpg|images/Derwentwater.jpg|images/Derwentwater_Birds-2.jpg|images/Derwentwater_Birds.jpg|images/Dexter%20(1%20of%201).jpg|images/Dexter%20(2%20of%206).jpg|images/DJI_0681.jpg|images/Dome%20pink%20Tree%20(1%20of%201).jpg|images/Effie%20(2%20of%203).jpg|images/Extras%20(4%20of%205).jpg|images/firostefani%20santorini%20(75%20of%2091).jpg|images/firostefani%20santorini%20(90%20of%2091).jpg|images/Fiskardo%20Boat%20round%20corner.jpg|images/Funghi%20Practice%20(2%20of%203).jpg|images/Glowing%20funghi%20(1%20of%201).jpg|images/Grad%20Party%20(18%20of%2095).jpg|images/Grad%20Party%20(83%20of%2087).jpg|images/HDRSunriseRibbleheadwithBirds-1.jpg|images/hero.jpeg.jpg|images/Holiday%20snaps%20(124%20of%20167).jpg|images/Holiday%20snaps%20(127%20of%20167).jpg|images/Holiday%20snaps%20(75%20of%20167).jpg|images/HopShackPhotoshoot%20(19%20of%2031).jpg|images/HopShackPhotoshoot%20(2%20of%2031).jpg|images/IMG_2157.JPG|images/Ingleton-2.jpg|images/Ingleton-6.jpg|images/Ingleton.jpg|images/Italy%20(33%20of%2077).jpg|images/Italy%20(59%20of%2077).jpg|images/Italy%20(60%20of%2077).jpg|images/Lake%20District%20(1%20of%2022).jpg|images/Lake%20District%20(17%20of%2022).jpg|images/Lake%20District%20(4%20of%2022).jpg|images/Lake%20District%20(6%20of%2022).jpg|images/Lake%20District%20(9%20of%2022).jpg|images/Lakes%20(30%20of%2048).jpg|images/Lakes-2.jpg|images/Last%203%20days-35.jpg|images/Last%203%20days-48.jpg|images/Leeds%20city%20sunrise%20NYE-1.jpg|images/Leeds%20city%20sunrise%20NYE-2-1.jpg|images/Leeds%20city%20sunrise%20NYE-2.jpg|images/Leeds%20city%20sunrise%20NYE-3.jpg|images/Leeds%20city%20sunrise%20NYE-4-1.jpg|images/Leeds%20city%20sunrise%20NYE-4.jpg|images/Leeds%20city%20sunrise%20NYE-5.jpg|images/Leeds%20city%20sunrise%20NYE.jpg|images/Lighthouse%20closeup%20in%20Lightroom.jpg|images/Luskentyre%20long%20exp.jpg|images/Macro%20bees-3.jpg|images/macro%20funghi%20final%20(1%20of%201).jpg|images/Mam%20Tor-2.jpg|images/Mia%20and%20Lily%20sunset%20(1%20of%201).jpg|images/more%20bees-2.jpg|images/more%20bees-5.jpg|images/Mushrooms%20(3%20of%2010).jpg|images/Naxos%20Copy.jpg|images/Naxos%20Evening%202-2.jpg|images/Niagara%20(2%20of%202).jpg|images/Otis%20(7%20of%207).jpg|images/Otis%20approach%20(1%20of%201).jpg|images/Pets%20(15%20of%2028).jpg|images/Pets%20(6%20of%2028).jpg|images/Porto%20(104%20of%20116).jpg|images/Revisited-31.jpg|images/Sandsend%20Beach.jpg|images/Scarborough%20(18%20of%2038).jpg|images/Scarborough%20(26%20of%2038).jpg|images/Scarborough%20(34%20of%2038).jpg|images/Scarborough%20(38%20of%2038).jpg|images/Scarborough%20(46%20of%20116).jpg|images/Sharp%20diagonal%20shadows.jpg|images/Southerness-5.jpg|images/Southerness-6.jpg|images/st%20aidans.jpg|images/Sunrise%20Beach-10.jpg|images/Sunrise%20Beach-11.jpg|images/Sunrise%20Beach-16.jpg|images/Sunrise%20Beach.jpg|images/Sunrise%20Stag.jpg|images/Taco-5.jpg|images/Taco-6.jpg|images/Taco-9.jpg|images/Taco.jpg|images/Tarifa%20last%20night-12.jpg|images/Tarifa%20last%20night-13.jpg|images/Tarifa%20last%20night-17.jpg|images/Tarifa%20last%20night-20.jpg|images/Tarifa%20last%20night-21.jpg|images/Toronto%20Sunrise%20Cityscape%20(1%20of%201).jpg|images/Treagh%20bheag%20rainbow.jpg|images/trees%20for%20FB%20(1%20of%201).jpg|images/Waterfall.jpg|images/Whitby%20Abbey-3.jpg|images/Whitby%20Abbey-4.jpg|images/Whitby%20Abbey-5.jpg|images/Whitby%20Abbey-6.jpg|images/Whitby%20Abbey-7.jpg|images/Whitby%20Abbey-9.jpg|images/Wilson1.jpg|images/Winnats%20Pass%20Mam%20Tor-2.jpg|images/Winnats%20Pass%20Mam%20Tor-7.jpg|images/Winnats%20Pass%20Mam%20Tor-9.jpg|images/Winnats%20Pass%20Mam%20Tor.jpg|images/Winnats%20Pass%20Mam%20Torv2-11.jpg|images/Winnats%20Pass%20Mam%20Torv2-16.jpg|images/Winnats%20Pass%20Mam%20Torv2-2.jpg|images/Winnats%20Pass%20Mam%20Torv2-5.jpg|images/Winnats%20Pass%20Sunrise.jpg|images/WIPs-3.jpg|images/WIPs-6.jpg|images/WIPs-7.jpg|images/WIPs-8.jpg|images/WIPs-9.jpg|images/WIPsenhanced.jpg|images/WoA-20.jpg|images/WoA-29.jpg|images/WoA-9.jpg">
-                    <img src="images/18%20Pods%20at%20sunrise.jpg" alt="All Photos preview">
-                    <span class="album-title">All Photos</span>
+            <article class="field-record" style="--reveal-index: 0;">
+                <a class="field-record__link" href="my-favourites-gallery.html" data-images="images/2nd%20batch-7.jpg|images/5%20shot%20manual%20stack-1.jpg|images/ANZ%20(20%20of%2031).jpg|images/Bambrough%20Castle%20(1%20of%201).jpg|images/Bambrough%20Castle%20(17%20of%2021).jpg|images/bees-5.jpg|images/Bird-2.jpg|images/Black%20and%20White%20final%20(1%20of%201).jpg|images/Chi%20Town%20(2%20of%2023).jpg|images/close%20up%20horshoe%20(1%20of%201).jpg|images/Derwentwater-3.jpg|images/Derwentwater.jpg|images/Derwentwater_Birds-2.jpg|images/Dome%20pink%20Tree%20(1%20of%201).jpg|images/Funghi%20Practice%20(2%20of%203).jpg|images/Glowing%20funghi%20(1%20of%201).jpg|images/HDRSunriseRibbleheadwithBirds-1.jpg|images/Holiday%20snaps%20(127%20of%20167).jpg|images/Ingleton-6.jpg|images/Italy%20(33%20of%2077).jpg|images/Lake%20District%20(17%20of%2022).jpg|images/Lake%20District%20(4%20of%2022).jpg|images/Lake%20District%20(9%20of%2022).jpg|images/Lakes-2.jpg|images/Leeds%20city%20sunrise%20NYE-5.jpg|images/Luskentyre%20long%20exp.jpg|images/macro%20funghi%20final%20(1%20of%201).jpg|images/Mia%20and%20Lily%20sunset%20(1%20of%201).jpg|images/Naxos%20Copy.jpg|images/Sandsend%20Beach.jpg|images/Sharp%20diagonal%20shadows.jpg|images/Southerness-6.jpg|images/st%20aidans.jpg|images/Sunrise%20Stag.jpg|images/Tarifa%20last%20night-12.jpg|images/trees%20for%20FB%20(1%20of%201).jpg|images/Waterfall.jpg|images/Whitby%20Abbey-5.jpg|images/Whitby%20Abbey-9.jpg|images/Winnats%20Pass%20Mam%20Tor-7.jpg|images/Winnats%20Pass%20Mam%20Tor-9.jpg|images/Winnats%20Pass%20Mam%20Torv2-2.jpg">
+                    <img src="images/2nd%20batch-7.jpg" alt="My Favourites preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>This gallery holds the entire archive. Landscapes, wildlife, experiments, quiet moments and near misses. Nothing filtered out, nothing dressed up.
+                <span class="field-record__index">01 / 17 &middot; 42 Plates</span>
+                <h3 class="field-record__title"><a href="my-favourites-gallery.html">My Favourites</a></h3>
+                <p class="field-record__desc">A personal pick. The images that stop me scrolling past, for whatever reason that day.</p>
+            </article>
+            <article class="field-record" style="--reveal-index: 1;">
+                <a class="field-record__link" href="all-photos-gallery.html" data-images="images/18%20Pods%20at%20sunrise.jpg|images/1early%20morning%20valley.jpg|images/2nd%20batch-6.jpg|images/2nd%20batch-7.jpg|images/2nd%20batch-8.jpg|images/5%20shot%20manual%20stack-1.jpg|images/Anglesey%20(4%20of%2067).jpg|images/AnotherCityHDR-1.jpg|images/ANZ%20(20%20of%2031).jpg|images/ANZ%20(22%20of%2031).jpg|images/Apollo%20Temple-10.jpg|images/Apollo%20Temple-5.jpg|images/Asos%20in%20light.jpg|images/Athens-3.jpg|images/Athens.jpg|images/Bambrough%20Castle%20(1%20of%201).jpg|images/Bambrough%20Castle%20(13%20of%2021).jpg|images/Bambrough%20Castle%20(17%20of%2021).jpg|images/Bambrough%20Castle%20(18%20of%2021).jpg|images/Bambrough%20Castle%20(4%20of%2021).jpg|images/Beach%20Huts%20(1%20of%201).jpg|images/Bees-2.jpg|images/bees-5.jpg|images/Bird-2.jpg|images/Bird-3.jpg|images/Bird-4.jpg|images/Bird-8.jpg|images/Birds%20St%20Aidans-9.jpg|images/Black%20and%20White%20final%20(1%20of%201).jpg|images/Bluebellslighter%20(1%20of%201).jpg|images/Bowness%20Bay%20(1%20of%201).jpg|images/Bowness%20Bay_cropped%20(1%20of%201).jpg|images/Bunch%20of%20fungi%20(1%20of%201)-3.jpg|images/Bunch%20of%20fungi%20(1%20of%201)-4.jpg|images/Catamaran%20(2%20of%204).jpg|images/Chi%20Town%20(2%20of%2023).jpg|images/Chi%20Town%20(20%20of%2023).jpg|images/Chi%20Town%20(22%20of%2023).jpg|images/Chi%20Town%20(3%20of%2023).jpg|images/Chi%20Town%20(5%20of%2023).jpg|images/Chicago%20Sign%20(1%20of%201).jpg|images/Chris.jpg|images/Close%20up%20cement%20works.jpg|images/close%20up%20horshoe%20(1%20of%201).jpg|images/Day2%20(18%20of%2039).jpg|images/Day2%20(3%20of%2039).jpg|images/Day2%20Terry%20(2%20of%202).jpg|images/Derwentwater-3.jpg|images/Derwentwater-6.jpg|images/Derwentwater.jpg|images/Derwentwater_Birds-2.jpg|images/Derwentwater_Birds.jpg|images/Dexter%20(1%20of%201).jpg|images/Dexter%20(2%20of%206).jpg|images/DJI_0681.jpg|images/Dome%20pink%20Tree%20(1%20of%201).jpg|images/Effie%20(2%20of%203).jpg|images/Extras%20(4%20of%205).jpg|images/firostefani%20santorini%20(75%20of%2091).jpg|images/firostefani%20santorini%20(90%20of%2091).jpg|images/Fiskardo%20Boat%20round%20corner.jpg|images/Funghi%20Practice%20(2%20of%203).jpg|images/Glowing%20funghi%20(1%20of%201).jpg|images/Grad%20Party%20(18%20of%2095).jpg|images/Grad%20Party%20(83%20of%2087).jpg|images/HDRSunriseRibbleheadwithBirds-1.jpg|images/hero.jpeg.jpg|images/Holiday%20snaps%20(124%20of%20167).jpg|images/Holiday%20snaps%20(127%20of%20167).jpg|images/Holiday%20snaps%20(75%20of%20167).jpg|images/HopShackPhotoshoot%20(19%20of%2031).jpg|images/HopShackPhotoshoot%20(2%20of%2031).jpg|images/IMG_2157.JPG|images/Ingleton-2.jpg|images/Ingleton-6.jpg|images/Ingleton.jpg|images/Italy%20(33%20of%2077).jpg|images/Italy%20(59%20of%2077).jpg|images/Italy%20(60%20of%2077).jpg|images/Lake%20District%20(1%20of%2022).jpg|images/Lake%20District%20(17%20of%2022).jpg|images/Lake%20District%20(4%20of%2022).jpg|images/Lake%20District%20(6%20of%2022).jpg|images/Lake%20District%20(9%20of%2022).jpg|images/Lakes%20(30%20of%2048).jpg|images/Lakes-2.jpg|images/Last%203%20days-35.jpg|images/Last%203%20days-48.jpg|images/Leeds%20city%20sunrise%20NYE-1.jpg|images/Leeds%20city%20sunrise%20NYE-2-1.jpg|images/Leeds%20city%20sunrise%20NYE-2.jpg|images/Leeds%20city%20sunrise%20NYE-3.jpg|images/Leeds%20city%20sunrise%20NYE-4-1.jpg|images/Leeds%20city%20sunrise%20NYE-4.jpg|images/Leeds%20city%20sunrise%20NYE-5.jpg|images/Leeds%20city%20sunrise%20NYE.jpg|images/Lighthouse%20closeup%20in%20Lightroom.jpg|images/Luskentyre%20long%20exp.jpg|images/Macro%20bees-3.jpg|images/macro%20funghi%20final%20(1%20of%201).jpg|images/Mam%20Tor-2.jpg|images/Mia%20and%20Lily%20sunset%20(1%20of%201).jpg|images/Moon%20downsized%20(1%20of%201).jpg|images/more%20bees-2.jpg|images/more%20bees-5.jpg|images/Mushrooms%20(3%20of%2010).jpg|images/Naxos%20Copy.jpg|images/Naxos%20Evening%202-2.jpg|images/Niagara%20(2%20of%202).jpg|images/Otis%20(7%20of%207).jpg|images/Otis%20approach%20(1%20of%201).jpg|images/Paris%20downsized%20(1%20of%206).jpg|images/Paris%20downsized%20(2%20of%206).jpg|images/Paris%20downsized%20(3%20of%206).jpg|images/Paris%20downsized%20(4%20of%206).jpg|images/Paris%20downsized%20(5%20of%206).jpg|images/Paris%20downsized%20(6%20of%206).jpg|images/Pets%20(15%20of%2028).jpg|images/Pets%20(6%20of%2028).jpg|images/Porto%20(104%20of%20116).jpg|images/Revisited-31.jpg|images/Sandsend%20Beach.jpg|images/Scarborough%20(18%20of%2038).jpg|images/Scarborough%20(26%20of%2038).jpg|images/Scarborough%20(34%20of%2038).jpg|images/Scarborough%20(38%20of%2038).jpg|images/Scarborough%20(46%20of%20116).jpg|images/Sharp%20diagonal%20shadows.jpg|images/Southerness-5.jpg|images/Southerness-6.jpg|images/st%20aidans.jpg|images/Sunrise%20Beach-10.jpg|images/Sunrise%20Beach-11.jpg|images/Sunrise%20Beach-16.jpg|images/Sunrise%20Beach.jpg|images/Sunrise%20Stag.jpg|images/Taco-5.jpg|images/Taco-6.jpg|images/Taco-9.jpg|images/Taco.jpg|images/Tarifa%20last%20night-12.jpg|images/Tarifa%20last%20night-13.jpg|images/Tarifa%20last%20night-17.jpg|images/Tarifa%20last%20night-20.jpg|images/Tarifa%20last%20night-21.jpg|images/Toronto%20Sunrise%20Cityscape%20(1%20of%201).jpg|images/Treagh%20bheag%20rainbow.jpg|images/trees%20for%20FB%20(1%20of%201).jpg|images/Waterfall.jpg|images/Whitby%20Abbey-3.jpg|images/Whitby%20Abbey-4.jpg|images/Whitby%20Abbey-5.jpg|images/Whitby%20Abbey-6.jpg|images/Whitby%20Abbey-7.jpg|images/Whitby%20Abbey-9.jpg|images/Wilson1.jpg|images/Winnats%20Pass%20Mam%20Tor-2.jpg|images/Winnats%20Pass%20Mam%20Tor-7.jpg|images/Winnats%20Pass%20Mam%20Tor-9.jpg|images/Winnats%20Pass%20Mam%20Tor.jpg|images/Winnats%20Pass%20Mam%20Torv2-11.jpg|images/Winnats%20Pass%20Mam%20Torv2-16.jpg|images/Winnats%20Pass%20Mam%20Torv2-2.jpg|images/Winnats%20Pass%20Mam%20Torv2-5.jpg|images/Winnats%20Pass%20Sunrise.jpg|images/WIPs-3.jpg|images/WIPs-6.jpg|images/WIPs-7.jpg|images/WIPs-8.jpg|images/WIPs-9.jpg|images/WIPsenhanced.jpg|images/WoA-20.jpg|images/WoA-29.jpg|images/WoA-9.jpg">
+                    <img src="images/18%20Pods%20at%20sunrise.jpg" alt="All Photos preview" loading="lazy" decoding="async">
+                </a>
+                <span class="field-record__index">02 / 17 &middot; 174 Plates</span>
+                <h3 class="field-record__title"><a href="all-photos-gallery.html">All Photos</a></h3>
+                <p class="field-record__desc">This gallery holds the entire archive. Landscapes, wildlife, experiments, quiet moments and near misses. Nothing filtered out, nothing dressed up.
 
 Some images belong together, others don’t. That’s the point. This is the work as it exists, not as it’s been tidied.</p>
-                </div>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="landscapes-cityscapes-gallery.html" data-images="images/18%20Pods%20at%20sunrise.jpg|images/1early%20morning%20valley.jpg|images/2nd%20batch-6.jpg|images/2nd%20batch-7.jpg|images/2nd%20batch-8.jpg|images/5%20shot%20manual%20stack-1.jpg|images/Anglesey%20(4%20of%2067).jpg|images/AnotherCityHDR-1.jpg|images/ANZ%20(20%20of%2031).jpg|images/ANZ%20(22%20of%2031).jpg|images/Apollo%20Temple-10.jpg|images/Apollo%20Temple-5.jpg|images/Asos%20in%20light.jpg|images/Athens-3.jpg|images/Athens.jpg|images/Bambrough%20Castle%20(1%20of%201).jpg|images/Bambrough%20Castle%20(4%20of%2021).jpg|images/Beach%20Huts%20(1%20of%201).jpg|images/Birds%20St%20Aidans-9.jpg|images/Black%20and%20White%20final%20(1%20of%201).jpg|images/Bluebellslighter%20(1%20of%201).jpg|images/Bowness%20Bay%20(1%20of%201).jpg|images/Bowness%20Bay_cropped%20(1%20of%201).jpg|images/Catamaran%20(2%20of%204).jpg|images/Chi%20Town%20(2%20of%2023).jpg|images/Chi%20Town%20(20%20of%2023).jpg|images/Chi%20Town%20(22%20of%2023).jpg|images/Chi%20Town%20(3%20of%2023).jpg|images/Chi%20Town%20(5%20of%2023).jpg|images/Chicago%20Sign%20(1%20of%201).jpg|images/Close%20up%20cement%20works.jpg|images/close%20up%20horshoe%20(1%20of%201).jpg|images/Derwentwater-3.jpg|images/Derwentwater-6.jpg|images/Derwentwater.jpg|images/Derwentwater_Birds-2.jpg|images/DJI_0681.jpg|images/Dome%20pink%20Tree%20(1%20of%201).jpg|images/Extras%20(4%20of%205).jpg|images/firostefani%20santorini%20(75%20of%2091).jpg|images/firostefani%20santorini%20(90%20of%2091).jpg|images/Fiskardo%20Boat%20round%20corner.jpg|images/HDRSunriseRibbleheadwithBirds-1.jpg|images/Holiday%20snaps%20(124%20of%20167).jpg|images/Holiday%20snaps%20(127%20of%20167).jpg|images/Holiday%20snaps%20(75%20of%20167).jpg|images/IMG_2157.JPG|images/Ingleton-6.jpg|images/Italy%20(33%20of%2077).jpg|images/Italy%20(59%20of%2077).jpg|images/Italy%20(60%20of%2077).jpg|images/Lake%20District%20(1%20of%2022).jpg|images/Lake%20District%20(17%20of%2022).jpg|images/Lake%20District%20(4%20of%2022).jpg|images/Lake%20District%20(6%20of%2022).jpg|images/Lake%20District%20(9%20of%2022).jpg|images/Lakes%20(30%20of%2048).jpg|images/Lakes-2.jpg|images/Last%203%20days-35.jpg|images/Last%203%20days-48.jpg|images/Lighthouse%20closeup%20in%20Lightroom.jpg|images/Luskentyre%20long%20exp.jpg|images/Mam%20Tor-2.jpg|images/Mia%20and%20Lily%20sunset%20(1%20of%201).jpg|images/Niagara%20(2%20of%202).jpg|images/Porto%20(104%20of%20116).jpg|images/Revisited-31.jpg|images/Sandsend%20Beach.jpg|images/Scarborough%20(46%20of%20116).jpg|images/Sharp%20diagonal%20shadows.jpg|images/Southerness-5.jpg|images/Southerness-6.jpg|images/st%20aidans.jpg|images/Toronto%20Sunrise%20Cityscape%20(1%20of%201).jpg|images/Treagh%20bheag%20rainbow.jpg|images/trees%20for%20FB%20(1%20of%201).jpg|images/Whitby%20Abbey-3.jpg|images/Whitby%20Abbey-4.jpg|images/Whitby%20Abbey-5.jpg|images/Whitby%20Abbey-6.jpg|images/Whitby%20Abbey-7.jpg|images/Whitby%20Abbey-9.jpg|images/Winnats%20Pass%20Mam%20Tor-2.jpg|images/Winnats%20Pass%20Mam%20Tor-7.jpg|images/Winnats%20Pass%20Mam%20Tor-9.jpg|images/Winnats%20Pass%20Mam%20Tor.jpg|images/Winnats%20Pass%20Mam%20Torv2-11.jpg|images/Winnats%20Pass%20Mam%20Torv2-16.jpg|images/Winnats%20Pass%20Mam%20Torv2-2.jpg|images/Winnats%20Pass%20Mam%20Torv2-5.jpg|images/Winnats%20Pass%20Sunrise.jpg|images/WIPs-3.jpg|images/WIPs-6.jpg|images/WIPs-7.jpg|images/WIPs-8.jpg|images/WIPs-9.jpg|images/WIPsenhanced.jpg">
-                    <img src="images/5%20shot%20manual%20stack-1.jpg" alt="Landscapes and Cityscapes preview">
-                    <span class="album-title">Landscapes and Cityscapes</span>
+            <article class="field-record" style="--reveal-index: 2;">
+                <a class="field-record__link" href="landscapes-cityscapes-gallery.html" data-images="images/18%20Pods%20at%20sunrise.jpg|images/1early%20morning%20valley.jpg|images/2nd%20batch-6.jpg|images/2nd%20batch-7.jpg|images/2nd%20batch-8.jpg|images/5%20shot%20manual%20stack-1.jpg|images/Anglesey%20(4%20of%2067).jpg|images/AnotherCityHDR-1.jpg|images/ANZ%20(20%20of%2031).jpg|images/ANZ%20(22%20of%2031).jpg|images/Apollo%20Temple-10.jpg|images/Apollo%20Temple-5.jpg|images/Asos%20in%20light.jpg|images/Athens-3.jpg|images/Athens.jpg|images/Bambrough%20Castle%20(1%20of%201).jpg|images/Bambrough%20Castle%20(4%20of%2021).jpg|images/Beach%20Huts%20(1%20of%201).jpg|images/Birds%20St%20Aidans-9.jpg|images/Black%20and%20White%20final%20(1%20of%201).jpg|images/Bluebellslighter%20(1%20of%201).jpg|images/Bowness%20Bay%20(1%20of%201).jpg|images/Bowness%20Bay_cropped%20(1%20of%201).jpg|images/Catamaran%20(2%20of%204).jpg|images/Chi%20Town%20(2%20of%2023).jpg|images/Chi%20Town%20(20%20of%2023).jpg|images/Chi%20Town%20(22%20of%2023).jpg|images/Chi%20Town%20(3%20of%2023).jpg|images/Chi%20Town%20(5%20of%2023).jpg|images/Chicago%20Sign%20(1%20of%201).jpg|images/Close%20up%20cement%20works.jpg|images/close%20up%20horshoe%20(1%20of%201).jpg|images/Derwentwater-3.jpg|images/Derwentwater-6.jpg|images/Derwentwater.jpg|images/Derwentwater_Birds-2.jpg|images/DJI_0681.jpg|images/Dome%20pink%20Tree%20(1%20of%201).jpg|images/Extras%20(4%20of%205).jpg|images/firostefani%20santorini%20(75%20of%2091).jpg|images/firostefani%20santorini%20(90%20of%2091).jpg|images/Fiskardo%20Boat%20round%20corner.jpg|images/HDRSunriseRibbleheadwithBirds-1.jpg|images/Holiday%20snaps%20(124%20of%20167).jpg|images/Holiday%20snaps%20(127%20of%20167).jpg|images/Holiday%20snaps%20(75%20of%20167).jpg|images/IMG_2157.JPG|images/Ingleton-6.jpg|images/Italy%20(33%20of%2077).jpg|images/Italy%20(59%20of%2077).jpg|images/Italy%20(60%20of%2077).jpg|images/Lake%20District%20(1%20of%2022).jpg|images/Lake%20District%20(17%20of%2022).jpg|images/Lake%20District%20(4%20of%2022).jpg|images/Lake%20District%20(6%20of%2022).jpg|images/Lake%20District%20(9%20of%2022).jpg|images/Lakes%20(30%20of%2048).jpg|images/Lakes-2.jpg|images/Last%203%20days-35.jpg|images/Last%203%20days-48.jpg|images/Lighthouse%20closeup%20in%20Lightroom.jpg|images/Luskentyre%20long%20exp.jpg|images/Mam%20Tor-2.jpg|images/Mia%20and%20Lily%20sunset%20(1%20of%201).jpg|images/Niagara%20(2%20of%202).jpg|images/Porto%20(104%20of%20116).jpg|images/Revisited-31.jpg|images/Sandsend%20Beach.jpg|images/Scarborough%20(46%20of%20116).jpg|images/Sharp%20diagonal%20shadows.jpg|images/Southerness-5.jpg|images/Southerness-6.jpg|images/st%20aidans.jpg|images/Toronto%20Sunrise%20Cityscape%20(1%20of%201).jpg|images/Treagh%20bheag%20rainbow.jpg|images/trees%20for%20FB%20(1%20of%201).jpg|images/Whitby%20Abbey-3.jpg|images/Whitby%20Abbey-4.jpg|images/Whitby%20Abbey-5.jpg|images/Whitby%20Abbey-6.jpg|images/Whitby%20Abbey-7.jpg|images/Whitby%20Abbey-9.jpg|images/Winnats%20Pass%20Mam%20Tor-2.jpg|images/Winnats%20Pass%20Mam%20Tor-7.jpg|images/Winnats%20Pass%20Mam%20Tor-9.jpg|images/Winnats%20Pass%20Mam%20Tor.jpg|images/Winnats%20Pass%20Mam%20Torv2-11.jpg|images/Winnats%20Pass%20Mam%20Torv2-16.jpg|images/Winnats%20Pass%20Mam%20Torv2-2.jpg|images/Winnats%20Pass%20Mam%20Torv2-5.jpg|images/Winnats%20Pass%20Sunrise.jpg|images/WIPs-3.jpg|images/WIPs-6.jpg|images/WIPs-7.jpg|images/WIPs-8.jpg|images/WIPs-9.jpg|images/WIPsenhanced.jpg">
+                    <img src="images/5%20shot%20manual%20stack-1.jpg" alt="Landscapes and Cityscapes preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>Most of these images start long before I ever pick up the camera. Checking weather, watching the light, and returning to the same places until they finally behave. From empty Yorkshire hills to half-awake cities, this collection is about how familiar places feel when you catch them at the right moment, not how many miles you travelled to get there.</p>
-                </div>
+                <span class="field-record__index">03 / 17 &middot; 97 Plates</span>
+                <h3 class="field-record__title"><a href="landscapes-cityscapes-gallery.html">Landscapes and Cityscapes</a></h3>
+                <p class="field-record__desc">Most of these images start long before I ever pick up the camera. Checking weather, watching the light, and returning to the same places until they finally behave. From empty Yorkshire hills to half-awake cities, this collection is about how familiar places feel when you catch them at the right moment, not how many miles you travelled to get there.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="night-sky-gallery.html" data-images="images/Holiday%20snaps%20(75%20of%20167).jpg|images/Leeds%20city%20sunrise%20NYE-2.jpg|images/Leeds%20city%20sunrise%20NYE-3.jpg|images/Leeds%20city%20sunrise%20NYE-4.jpg">
-                    <img src="images/Holiday%20snaps%20%2875%20of%20167%29.jpg" alt="Night &amp; Sky preview">
-                    <span class="album-title">Night &amp; Sky</span>
+            <article class="field-record" style="--reveal-index: 3;">
+                <a class="field-record__link" href="night-sky-gallery.html" data-images="images/Holiday%20snaps%20(75%20of%20167).jpg|images/Leeds%20city%20sunrise%20NYE-2.jpg|images/Leeds%20city%20sunrise%20NYE-3.jpg|images/Leeds%20city%20sunrise%20NYE-4.jpg|images/Moon%20downsized%20(1%20of%201).jpg">
+                    <img src="images/Leeds%20city%20sunrise%20NYE-2.jpg" alt="Night &amp; Sky preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>These photographs are built on planning more than luck. Moon phases, angles, weather windows and a lot of standing around in the dark hoping the clouds take the night off. Most are captured within short drives from home, chasing rare alignments rather than perfect conditions, and accepting that the best moments usually last about thirty seconds.</p>
-                </div>
+                <span class="field-record__index">04 / 17 &middot; 5 Plates</span>
+                <h3 class="field-record__title"><a href="night-sky-gallery.html">Night &amp; Sky</a></h3>
+                <p class="field-record__desc">These photographs are built on planning more than luck. Moon phases, angles, weather windows and a lot of standing around in the dark hoping the clouds take the night off. Most are captured within short drives from home, chasing rare alignments rather than perfect conditions, and accepting that the best moments usually last about thirty seconds.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="wildlife-gallery.html" data-images="images/Bambrough%20Castle%20(13%20of%2021).jpg|images/Bambrough%20Castle%20(17%20of%2021).jpg|images/Bambrough%20Castle%20(18%20of%2021).jpg|images/Bees-2.jpg|images/bees-5.jpg|images/Bird-2.jpg|images/Bird-3.jpg|images/Bird-4.jpg|images/Bird-8.jpg|images/Derwentwater_Birds-2.jpg|images/Derwentwater_Birds.jpg|images/Macro%20bees-3.jpg|images/more%20bees-2.jpg|images/more%20bees-5.jpg|images/Sunrise%20Stag.jpg">
-                    <img src="images/Bambrough%20Castle%20%2813%20of%2021%29.jpg" alt="Wildlife preview">
-                    <span class="album-title">Wildlife</span>
+            <article class="field-record" style="--reveal-index: 4;">
+                <a class="field-record__link" href="wildlife-gallery.html" data-images="images/Bambrough%20Castle%20(13%20of%2021).jpg|images/Bambrough%20Castle%20(17%20of%2021).jpg|images/Bambrough%20Castle%20(18%20of%2021).jpg|images/Bees-2.jpg|images/bees-5.jpg|images/Bird-2.jpg|images/Bird-3.jpg|images/Bird-4.jpg|images/Bird-8.jpg|images/Derwentwater_Birds-2.jpg|images/Derwentwater_Birds.jpg|images/Macro%20bees-3.jpg|images/more%20bees-2.jpg|images/more%20bees-5.jpg|images/Sunrise%20Stag.jpg">
+                    <img src="images/Bambrough%20Castle%20%2813%20of%2021%29.jpg" alt="Wildlife preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>These images come from long periods of standing still in places both familiar and further afield. Birds, insects and the occasional reluctant mammal, photographed with long lenses and a lot of patience. Nothing staged, nothing chased. Just waiting quietly until something forgets I&#8217;m there.</p>
-                </div>
+                <span class="field-record__index">05 / 17 &middot; 15 Plates</span>
+                <h3 class="field-record__title"><a href="wildlife-gallery.html">Wildlife</a></h3>
+                <p class="field-record__desc">These images come from long periods of standing still in places both familiar and further afield. Birds, insects and the occasional reluctant mammal, photographed with long lenses and a lot of patience. Nothing staged, nothing chased. Just waiting quietly until something forgets I&#8217;m there.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="aerial-gallery.html" data-images="images/18%20Pods%20at%20sunrise.jpg|images/1early%20morning%20valley.jpg|images/AnotherCityHDR-1.jpg|images/Asos%20in%20light.jpg|images/DJI_0681.jpg|images/Fiskardo%20Boat%20round%20corner.jpg|images/HDRSunriseRibbleheadwithBirds-1.jpg|images/IMG_2157.JPG|images/Lake%20District%20(4%20of%2022).jpg|images/Lake%20District%20(6%20of%2022).jpg|images/Lighthouse%20closeup%20in%20Lightroom.jpg|images/Sharp%20diagonal%20shadows.jpg">
-                    <img src="images/18%20Pods%20at%20sunrise.jpg" alt="Aerial preview">
-                    <span class="album-title">Aerial</span>
+            <article class="field-record" style="--reveal-index: 5;">
+                <a class="field-record__link" href="aerial-gallery.html" data-images="images/18%20Pods%20at%20sunrise.jpg|images/1early%20morning%20valley.jpg|images/AnotherCityHDR-1.jpg|images/Asos%20in%20light.jpg|images/DJI_0681.jpg|images/Fiskardo%20Boat%20round%20corner.jpg|images/HDRSunriseRibbleheadwithBirds-1.jpg|images/IMG_2157.JPG|images/Lake%20District%20(4%20of%2022).jpg|images/Lake%20District%20(6%20of%2022).jpg|images/Lighthouse%20closeup%20in%20Lightroom.jpg|images/Sharp%20diagonal%20shadows.jpg">
+                    <img src="images/18%20Pods%20at%20sunrise.jpg" alt="Aerial preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>This is where it started. Early mornings with a DJI Mavic 2 Pro, learning how light behaves when you&#8217;re not standing in it. Aerial photography taught me to think in shapes, shadows and timing rather than just viewpoints. Most of the images here are about structure and scale, finding patterns that only exist for a few minutes before the sun moves on.</p>
-                </div>
+                <span class="field-record__index">06 / 17 &middot; 12 Plates</span>
+                <h3 class="field-record__title"><a href="aerial-gallery.html">Aerial</a></h3>
+                <p class="field-record__desc">This is where it started. Early mornings with a DJI Mavic 2 Pro, learning how light behaves when you&#8217;re not standing in it. Aerial photography taught me to think in shapes, shadows and timing rather than just viewpoints. Most of the images here are about structure and scale, finding patterns that only exist for a few minutes before the sun moves on.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="lake-district-gallery.html" data-images="images/Black%20and%20White%20final%20(1%20of%201).jpg|images/Bowness%20Bay%20(1%20of%201).jpg|images/Bowness%20Bay_cropped%20(1%20of%201).jpg|images/Derwentwater-3.jpg|images/Derwentwater-6.jpg|images/Derwentwater.jpg|images/Derwentwater_Birds-2.jpg|images/Lake%20District%20(1%20of%2022).jpg|images/Lake%20District%20(17%20of%2022).jpg|images/Lake%20District%20(4%20of%2022).jpg|images/Lake%20District%20(6%20of%2022).jpg|images/Lake%20District%20(9%20of%2022).jpg|images/Lakes%20(30%20of%2048).jpg|images/Lakes-2.jpg">
-                    <img src="images/Black%20and%20White%20final%20%281%20of%201%29.jpg" alt="Lake District preview">
-                    <span class="album-title">Lake District</span>
+            <article class="field-record" style="--reveal-index: 6;">
+                <a class="field-record__link" href="lake-district-gallery.html" data-images="images/Black%20and%20White%20final%20(1%20of%201).jpg|images/Bowness%20Bay%20(1%20of%201).jpg|images/Bowness%20Bay_cropped%20(1%20of%201).jpg|images/Derwentwater-3.jpg|images/Derwentwater-6.jpg|images/Derwentwater.jpg|images/Derwentwater_Birds-2.jpg|images/Lake%20District%20(1%20of%2022).jpg|images/Lake%20District%20(17%20of%2022).jpg|images/Lake%20District%20(4%20of%2022).jpg|images/Lake%20District%20(6%20of%2022).jpg|images/Lake%20District%20(9%20of%2022).jpg|images/Lakes%20(30%20of%2048).jpg|images/Lakes-2.jpg">
+                    <img src="images/Black%20and%20White%20final%20%281%20of%201%29.jpg" alt="Lake District preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>Most visits start in the dark and end with cold hands and wet boots. The Lakes reward patience more than enthusiasm, especially at dawn when the water finally calms down and the fells stop pretending to be dramatic. These images are less about big views and more about quiet moments before the crowds remember the place exists.</p>
-                </div>
+                <span class="field-record__index">07 / 17 &middot; 14 Plates</span>
+                <h3 class="field-record__title"><a href="lake-district-gallery.html">Lake District</a></h3>
+                <p class="field-record__desc">Most visits start in the dark and end with cold hands and wet boots. The Lakes reward patience more than enthusiasm, especially at dawn when the water finally calms down and the fells stop pretending to be dramatic. These images are less about big views and more about quiet moments before the crowds remember the place exists.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="scotland-gallery.html" data-images="images/Lighthouse%20closeup%20in%20Lightroom.jpg|images/Luskentyre%20long%20exp.jpg|images/Revisited-31.jpg|images/Southerness-5.jpg|images/Southerness-6.jpg|images/Treagh%20bheag%20rainbow.jpg|images/WIPs-3.jpg|images/WIPs-6.jpg|images/WIPs-7.jpg|images/WIPs-8.jpg|images/WIPs-9.jpg|images/WIPsenhanced.jpg">
-                    <img src="images/Luskentyre%20long%20exp.jpg" alt="Scotland preview">
-                    <span class="album-title">Scotland</span>
+            <article class="field-record" style="--reveal-index: 7;">
+                <a class="field-record__link" href="scotland-gallery.html" data-images="images/Lighthouse%20closeup%20in%20Lightroom.jpg|images/Luskentyre%20long%20exp.jpg|images/Revisited-31.jpg|images/Southerness-5.jpg|images/Southerness-6.jpg|images/Treagh%20bheag%20rainbow.jpg|images/WIPs-3.jpg|images/WIPs-6.jpg|images/WIPs-7.jpg|images/WIPs-8.jpg|images/WIPs-9.jpg|images/WIPsenhanced.jpg">
+                    <img src="images/Luskentyre%20long%20exp.jpg" alt="Scotland preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>Nothing here is convenient. Long drives, sideways rain, and light that appears without warning and vanishes just as fast. Scotland doesn&#8217;t give you photographs, it makes you work for them, but when everything briefly lines up the results feel earned in a way no easy location ever does.</p>
-                </div>
+                <span class="field-record__index">08 / 17 &middot; 12 Plates</span>
+                <h3 class="field-record__title"><a href="scotland-gallery.html">Scotland</a></h3>
+                <p class="field-record__desc">Nothing here is convenient. Long drives, sideways rain, and light that appears without warning and vanishes just as fast. Scotland doesn&#8217;t give you photographs, it makes you work for them, but when everything briefly lines up the results feel earned in a way no easy location ever does.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="chicago-gallery.html" data-images="images/Chi%20Town%20(2%20of%2023).jpg|images/Chi%20Town%20(20%20of%2023).jpg|images/Chi%20Town%20(22%20of%2023).jpg|images/Chi%20Town%20(3%20of%2023).jpg|images/Chi%20Town%20(5%20of%2023).jpg|images/Chicago%20Sign%20(1%20of%201).jpg">
-                    <img src="images/Chi%20Town%20%282%20of%2023%29.jpg" alt="Chicago preview">
-                    <span class="album-title">Chicago</span>
+            <article class="field-record" style="--reveal-index: 8;">
+                <a class="field-record__link" href="chicago-gallery.html" data-images="images/Chi%20Town%20(2%20of%2023).jpg|images/Chi%20Town%20(20%20of%2023).jpg|images/Chi%20Town%20(22%20of%2023).jpg|images/Chi%20Town%20(3%20of%2023).jpg|images/Chi%20Town%20(5%20of%2023).jpg|images/Chicago%20Sign%20(1%20of%201).jpg">
+                    <img src="images/Chi%20Town%20%282%20of%2023%29.jpg" alt="Chicago preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>This collection is about scale and structure more than scenery. Hard lines, deep shadows and light that bounces between glass and steel like it&#8217;s trying to escape. It&#8217;s the opposite of the quiet hills I usually chase, but the same rules apply. Wait long enough and the city shows you a side most people walk straight past.</p>
-                </div>
+                <span class="field-record__index">09 / 17 &middot; 6 Plates</span>
+                <h3 class="field-record__title"><a href="chicago-gallery.html">Chicago</a></h3>
+                <p class="field-record__desc">This collection is about scale and structure more than scenery. Hard lines, deep shadows and light that bounces between glass and steel like it&#8217;s trying to escape. It&#8217;s the opposite of the quiet hills I usually chase, but the same rules apply. Wait long enough and the city shows you a side most people walk straight past.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="north-east-gallery.html" data-images="images/2nd%20batch-6.jpg|images/2nd%20batch-7.jpg|images/2nd%20batch-8.jpg|images/Bambrough%20Castle%20(1%20of%201).jpg|images/Bambrough%20Castle%20(17%20of%2021).jpg|images/Bambrough%20Castle%20(18%20of%2021).jpg|images/Bambrough%20Castle%20(4%20of%2021).jpg|images/Birds%20St%20Aidans-9.jpg|images/Sandsend%20Beach.jpg|images/Scarborough%20(46%20of%20116).jpg|images/Sunrise%20Beach.jpg|images/Whitby%20Abbey-3.jpg|images/Whitby%20Abbey-4.jpg|images/Whitby%20Abbey-5.jpg|images/Whitby%20Abbey-6.jpg|images/Whitby%20Abbey-7.jpg|images/Whitby%20Abbey-9.jpg">
-                    <img src="images/Bambrough%20Castle%20%281%20of%201%29.jpg" alt="North East preview">
-                    <span class="album-title">North East</span>
+            <article class="field-record" style="--reveal-index: 9;">
+                <a class="field-record__link" href="north-east-gallery.html" data-images="images/2nd%20batch-6.jpg|images/2nd%20batch-7.jpg|images/2nd%20batch-8.jpg|images/Bambrough%20Castle%20(1%20of%201).jpg|images/Bambrough%20Castle%20(17%20of%2021).jpg|images/Bambrough%20Castle%20(18%20of%2021).jpg|images/Bambrough%20Castle%20(4%20of%2021).jpg|images/Birds%20St%20Aidans-9.jpg|images/Sandsend%20Beach.jpg|images/Scarborough%20(46%20of%20116).jpg|images/Sunrise%20Beach.jpg|images/Whitby%20Abbey-3.jpg|images/Whitby%20Abbey-4.jpg|images/Whitby%20Abbey-5.jpg|images/Whitby%20Abbey-6.jpg|images/Whitby%20Abbey-7.jpg|images/Whitby%20Abbey-9.jpg">
+                    <img src="images/Bambrough%20Castle%20%281%20of%201%29.jpg" alt="North East preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>This stretch of coast and countryside rarely behaves for the camera. Wind, haze and light that never quite commits, until it suddenly does. These images come from repeated returns to the same places, learning when to stop trying to make a photograph and start letting the place decide what it&#8217;s prepared to give.</p>
-                </div>
+                <span class="field-record__index">10 / 17 &middot; 17 Plates</span>
+                <h3 class="field-record__title"><a href="north-east-gallery.html">North East</a></h3>
+                <p class="field-record__desc">This stretch of coast and countryside rarely behaves for the camera. Wind, haze and light that never quite commits, until it suddenly does. These images come from repeated returns to the same places, learning when to stop trying to make a photograph and start letting the place decide what it&#8217;s prepared to give.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="greece-gallery.html" data-images="images/Apollo%20Temple-10.jpg|images/Apollo%20Temple-5.jpg|images/Athens-3.jpg|images/Athens.jpg|images/Catamaran%20(2%20of%204).jpg|images/Dome%20pink%20Tree%20(1%20of%201).jpg|images/firostefani%20santorini%20(75%20of%2091).jpg|images/firostefani%20santorini%20(90%20of%2091).jpg|images/Holiday%20snaps%20(124%20of%20167).jpg|images/Holiday%20snaps%20(127%20of%20167).jpg|images/Holiday%20snaps%20(75%20of%20167).jpg|images/Last%203%20days-35.jpg|images/Last%203%20days-48.jpg|images/Mia%20and%20Lily%20sunset%20(1%20of%201).jpg|images/Naxos%20Evening%202-2.jpg">
-                    <img src="images/Apollo%20Temple-10.jpg" alt="Greece preview">
-                    <span class="album-title">Greece</span>
+            <article class="field-record" style="--reveal-index: 10;">
+                <a class="field-record__link" href="greece-gallery.html" data-images="images/Apollo%20Temple-10.jpg|images/Apollo%20Temple-5.jpg|images/Athens-3.jpg|images/Athens.jpg|images/Catamaran%20(2%20of%204).jpg|images/Dome%20pink%20Tree%20(1%20of%201).jpg|images/firostefani%20santorini%20(75%20of%2091).jpg|images/firostefani%20santorini%20(90%20of%2091).jpg|images/Holiday%20snaps%20(124%20of%20167).jpg|images/Holiday%20snaps%20(127%20of%20167).jpg|images/Holiday%20snaps%20(75%20of%20167).jpg|images/Last%203%20days-35.jpg|images/Last%203%20days-48.jpg|images/Mia%20and%20Lily%20sunset%20(1%20of%201).jpg|images/Naxos%20Evening%202-2.jpg">
+                    <img src="images/Apollo%20Temple-10.jpg" alt="Greece preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>Everything feels brighter here. White walls, hard shadows, colours that look artificial even when they aren&#8217;t. These images are less about discovery and more about restraint, stepping back and letting the place do what it&#8217;s been perfecting for a few thousand years.</p>
-                </div>
+                <span class="field-record__index">11 / 17 &middot; 15 Plates</span>
+                <h3 class="field-record__title"><a href="greece-gallery.html">Greece</a></h3>
+                <p class="field-record__desc">Everything feels brighter here. White walls, hard shadows, colours that look artificial even when they aren&#8217;t. These images are less about discovery and more about restraint, stepping back and letting the place do what it&#8217;s been perfecting for a few thousand years.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="peak-district-gallery.html" data-images="images/Close%20up%20cement%20works.jpg|images/hero.jpeg.jpg|images/Mam%20Tor-2.jpg|images/Winnats%20Pass%20Mam%20Tor-2.jpg|images/Winnats%20Pass%20Mam%20Tor-7.jpg|images/Winnats%20Pass%20Mam%20Tor-9.jpg|images/Winnats%20Pass%20Mam%20Tor.jpg|images/Winnats%20Pass%20Mam%20Torv2-11.jpg|images/Winnats%20Pass%20Mam%20Torv2-16.jpg|images/Winnats%20Pass%20Mam%20Torv2-2.jpg|images/Winnats%20Pass%20Mam%20Torv2-5.jpg|images/Winnats%20Pass%20Sunrise.jpg">
-                    <img src="images/Mam%20Tor-2.jpg" alt="Peak District preview">
-                    <span class="album-title">Peak District</span>
+            <article class="field-record" style="--reveal-index: 11;">
+                <a class="field-record__link" href="peak-district-gallery.html" data-images="images/Close%20up%20cement%20works.jpg|images/hero.jpeg.jpg|images/Mam%20Tor-2.jpg|images/Winnats%20Pass%20Mam%20Tor-2.jpg|images/Winnats%20Pass%20Mam%20Tor-7.jpg|images/Winnats%20Pass%20Mam%20Tor-9.jpg|images/Winnats%20Pass%20Mam%20Tor.jpg|images/Winnats%20Pass%20Mam%20Torv2-11.jpg|images/Winnats%20Pass%20Mam%20Torv2-16.jpg|images/Winnats%20Pass%20Mam%20Torv2-2.jpg|images/Winnats%20Pass%20Mam%20Torv2-5.jpg|images/Winnats%20Pass%20Sunrise.jpg">
+                    <img src="images/Mam%20Tor-2.jpg" alt="Peak District preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>Mam Tor and Winnats Pass are regular haunts, especially on those rare mornings when the valleys fill with cloud and the world finally shuts up. These photographs come from chasing inversions, misreading forecasts and turning up anyway, because sometimes the Peaks decide to reward stubbornness.</p>
-                </div>
+                <span class="field-record__index">12 / 17 &middot; 12 Plates</span>
+                <h3 class="field-record__title"><a href="peak-district-gallery.html">Peak District</a></h3>
+                <p class="field-record__desc">Mam Tor and Winnats Pass are regular haunts, especially on those rare mornings when the valleys fill with cloud and the world finally shuts up. These photographs come from chasing inversions, misreading forecasts and turning up anyway, because sometimes the Peaks decide to reward stubbornness.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="pets-gallery.html" data-images="images/Day2%20(18%20of%2039).jpg|images/Day2%20(3%20of%2039).jpg|images/Day2%20Terry%20(2%20of%202).jpg|images/Dexter%20(1%20of%201).jpg|images/Dexter%20(2%20of%206).jpg|images/Effie%20(2%20of%203).jpg|images/Grad%20Party%20(18%20of%2095).jpg|images/Grad%20Party%20(83%20of%2087).jpg|images/HopShackPhotoshoot%20(19%20of%2031).jpg|images/HopShackPhotoshoot%20(2%20of%2031).jpg|images/Naxos%20Copy.jpg|images/Otis%20(7%20of%207).jpg|images/Otis%20approach%20(1%20of%201).jpg|images/Pets%20(15%20of%2028).jpg|images/Pets%20(6%20of%2028).jpg|images/Scarborough%20(18%20of%2038).jpg|images/Scarborough%20(26%20of%2038).jpg|images/Scarborough%20(34%20of%2038).jpg|images/Scarborough%20(38%20of%2038).jpg|images/Sunrise%20Beach-10.jpg|images/Sunrise%20Beach-11.jpg|images/Sunrise%20Beach-16.jpg|images/Taco-5.jpg|images/Taco-6.jpg|images/Taco-9.jpg|images/Taco.jpg|images/Wilson1.jpg|images/WoA-20.jpg|images/WoA-29.jpg|images/WoA-9.jpg">
-                    <img src="images/Day2%20%2818%20of%2039%29.jpg" alt="Pets preview">
-                    <span class="album-title">Pets</span>
+            <article class="field-record" style="--reveal-index: 12;">
+                <a class="field-record__link" href="pets-gallery.html" data-images="images/Day2%20(18%20of%2039).jpg|images/Day2%20(3%20of%2039).jpg|images/Day2%20Terry%20(2%20of%202).jpg|images/Dexter%20(1%20of%201).jpg|images/Dexter%20(2%20of%206).jpg|images/Effie%20(2%20of%203).jpg|images/Grad%20Party%20(18%20of%2095).jpg|images/Grad%20Party%20(83%20of%2087).jpg|images/HopShackPhotoshoot%20(19%20of%2031).jpg|images/HopShackPhotoshoot%20(2%20of%2031).jpg|images/Naxos%20Copy.jpg|images/Otis%20(7%20of%207).jpg|images/Otis%20approach%20(1%20of%201).jpg|images/Pets%20(15%20of%2028).jpg|images/Pets%20(6%20of%2028).jpg|images/Scarborough%20(18%20of%2038).jpg|images/Scarborough%20(26%20of%2038).jpg|images/Scarborough%20(34%20of%2038).jpg|images/Scarborough%20(38%20of%2038).jpg|images/Sunrise%20Beach-10.jpg|images/Sunrise%20Beach-11.jpg|images/Sunrise%20Beach-16.jpg|images/Taco-5.jpg|images/Taco-6.jpg|images/Taco-9.jpg|images/Taco.jpg|images/Wilson1.jpg|images/WoA-20.jpg|images/WoA-29.jpg|images/WoA-9.jpg">
+                    <img src="images/Dexter%20%281%20of%201%29.jpg" alt="Pets preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>Not just Dexter. Friends&#8217; dogs, borrowed companions and the occasional animal that definitely didn&#8217;t agree to be photographed. These are small, chaotic moments rather than formal portraits, taken when everyone forgets the camera is there and behaves like themselves.</p>
-                </div>
+                <span class="field-record__index">13 / 17 &middot; 30 Plates</span>
+                <h3 class="field-record__title"><a href="pets-gallery.html">Pets</a></h3>
+                <p class="field-record__desc">Not just Dexter. Friends&#8217; dogs, borrowed companions and the occasional animal that definitely didn&#8217;t agree to be photographed. These are small, chaotic moments rather than formal portraits, taken when everyone forgets the camera is there and behaves like themselves.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="silhouettes-gallery.html" data-images="images/2nd%20batch-6.jpg|images/2nd%20batch-7.jpg|images/2nd%20batch-8.jpg|images/Apollo%20Temple-10.jpg|images/Birds%20St%20Aidans-9.jpg|images/Catamaran%20(2%20of%204).jpg|images/Last%203%20days-35.jpg|images/Naxos%20Evening%202-2.jpg|images/Porto%20(104%20of%20116).jpg|images/Scarborough%20(46%20of%20116).jpg|images/Sunrise%20Beach-10.jpg|images/Sunrise%20Beach-11.jpg|images/Sunrise%20Beach.jpg|images/Tarifa%20last%20night-12.jpg|images/Tarifa%20last%20night-13.jpg|images/Tarifa%20last%20night-17.jpg|images/Tarifa%20last%20night-20.jpg|images/Tarifa%20last%20night-21.jpg">
-                    <img src="images/2nd%20batch-6.jpg" alt="Silhouettes preview">
-                    <span class="album-title">Silhouettes</span>
+            <article class="field-record" style="--reveal-index: 13;">
+                <a class="field-record__link" href="silhouettes-gallery.html" data-images="images/2nd%20batch-6.jpg|images/2nd%20batch-7.jpg|images/2nd%20batch-8.jpg|images/Apollo%20Temple-10.jpg|images/Birds%20St%20Aidans-9.jpg|images/Catamaran%20(2%20of%204).jpg|images/Last%203%20days-35.jpg|images/Naxos%20Evening%202-2.jpg|images/Porto%20(104%20of%20116).jpg|images/Scarborough%20(46%20of%20116).jpg|images/Sunrise%20Beach-10.jpg|images/Sunrise%20Beach-11.jpg|images/Sunrise%20Beach.jpg|images/Tarifa%20last%20night-12.jpg|images/Tarifa%20last%20night-13.jpg|images/Tarifa%20last%20night-17.jpg|images/Tarifa%20last%20night-20.jpg|images/Tarifa%20last%20night-21.jpg">
+                    <img src="images/2nd%20batch-6.jpg" alt="Silhouettes preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>These images live or die by timing. A moonrise that&#8217;s a minute late, a cloud that drifts too far, a subject that refuses to stand still. When it works, it feels less like taking a photograph and more like briefly winning an argument with the sky.</p>
-                </div>
+                <span class="field-record__index">14 / 17 &middot; 18 Plates</span>
+                <h3 class="field-record__title"><a href="silhouettes-gallery.html">Silhouettes</a></h3>
+                <p class="field-record__desc">These images live or die by timing. A moonrise that&#8217;s a minute late, a cloud that drifts too far, a subject that refuses to stand still. When it works, it feels less like taking a photograph and more like briefly winning an argument with the sky.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="funghi-gallery.html" data-images="images/Bunch%20of%20fungi%20(1%20of%201)-3.jpg|images/Bunch%20of%20fungi%20(1%20of%201)-4.jpg|images/Funghi%20Practice%20(2%20of%203).jpg|images/Glowing%20funghi%20(1%20of%201).jpg|images/macro%20funghi%20final%20(1%20of%201).jpg|images/Mushrooms%20(3%20of%2010).jpg">
-                    <img src="images/Bunch%20of%20fungi%20%281%20of%201%29-3.jpg" alt="Funghi preview">
-                    <span class="album-title">Funghi</span>
+            <article class="field-record" style="--reveal-index: 14;">
+                <a class="field-record__link" href="funghi-gallery.html" data-images="images/Bunch%20of%20fungi%20(1%20of%201)-3.jpg|images/Bunch%20of%20fungi%20(1%20of%201)-4.jpg|images/Funghi%20Practice%20(2%20of%203).jpg|images/Glowing%20funghi%20(1%20of%201).jpg|images/macro%20funghi%20final%20(1%20of%201).jpg|images/Mushrooms%20(3%20of%2010).jpg">
+                    <img src="images/Bunch%20of%20fungi%20%281%20of%201%29-3.jpg" alt="Funghi preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>This is the slowest photography I do. Forest floors, damp mornings and kneeling in mud for things most people step over without noticing. The reward is in the details. Fragile structures, brief colours and a world that only seems to exist if you&#8217;re prepared to look for it properly.</p>
-                </div>
+                <span class="field-record__index">15 / 17 &middot; 6 Plates</span>
+                <h3 class="field-record__title"><a href="funghi-gallery.html">Funghi</a></h3>
+                <p class="field-record__desc">This is the slowest photography I do. Forest floors, damp mornings and kneeling in mud for things most people step over without noticing. The reward is in the details. Fragile structures, brief colours and a world that only seems to exist if you&#8217;re prepared to look for it properly.</p>
             </article>
-            <article class="album-card">
-                <a class="album-link" href="waterfalls-gallery.html" data-images="images/close%20up%20horshoe%20(1%20of%201).jpg|images/Ingleton-2.jpg|images/Ingleton.jpg|images/Italy%20(33%20of%2077).jpg|images/Niagara%20(2%20of%202).jpg|images/Waterfall.jpg">
-                    <img src="images/close%20up%20horshoe%20(1%20of%201).jpg" alt="Waterfalls preview">
-                    <span class="album-title">Waterfalls</span>
+            <article class="field-record" style="--reveal-index: 15;">
+                <a class="field-record__link" href="paris-gallery.html" data-images="images/Paris%20downsized%20(1%20of%206).jpg|images/Paris%20downsized%20(2%20of%206).jpg|images/Paris%20downsized%20(3%20of%206).jpg|images/Paris%20downsized%20(4%20of%206).jpg|images/Paris%20downsized%20(5%20of%206).jpg|images/Paris%20downsized%20(6%20of%206).jpg">
+                    <img src="images/Paris%20downsized%20(1%20of%206).jpg" alt="Paris preview" loading="lazy" decoding="async">
                 </a>
-                <div class="album-content">
-                    <p>A small selection of waterfall images focused on flow, scale, and long exposure work. Less spectacle, more restraint.</p>
-                </div>
+                <span class="field-record__index">16 / 17 &middot; 6 Plates</span>
+                <h3 class="field-record__title"><a href="paris-gallery.html">Paris</a></h3>
+                <p class="field-record__desc">A short trip, and the kind of city that&#8217;s been photographed into cliché long before you arrive. Most of this is the usual fight against crowds, scaffolding and tour groups who&#8217;ve found the same angle, with the odd quiet moment when the light does something the postcards didn&#8217;t promise. Less about discovering Paris, more about waiting for it to stop performing.</p>
+            </article>
+            <article class="field-record" style="--reveal-index: 16;">
+                <a class="field-record__link" href="waterfalls-gallery.html" data-images="images/close%20up%20horshoe%20(1%20of%201).jpg|images/Ingleton-2.jpg|images/Ingleton.jpg|images/Italy%20(33%20of%2077).jpg|images/Niagara%20(2%20of%202).jpg|images/Waterfall.jpg">
+                    <img src="images/close%20up%20horshoe%20(1%20of%201).jpg" alt="Waterfalls preview" loading="lazy" decoding="async">
+                </a>
+                <span class="field-record__index">17 / 17 &middot; 6 Plates</span>
+                <h3 class="field-record__title"><a href="waterfalls-gallery.html">Waterfalls</a></h3>
+                <p class="field-record__desc">A small selection of waterfall images focused on flow, scale, and long exposure work. Less spectacle, more restraint.</p>
             </article>
 <!-- GALLERY_CARDS_END -->
             </div>
         </section>
         <section id="about">
-            <h2>About Me</h2>
+            <div class="section-head">
+                <span class="section-index">Index / 02</span>
+                <h2>About Me</h2>
+            </div>
             <div class="about-grid">
                 <div class="about-photo">
                     <img src="images/Chris.jpg" alt="Chris Scarisbrick">
@@ -255,27 +259,27 @@ Some images belong together, others don’t. That’s the point. This is the wor
             <p>My work spans everything from wide-angle landscapes to tight 600mm wildlife frames, but the thread running through it all is patience. I’m drawn to scenes that have to be earned rather than performed. Standing still in the cold waiting for a kingfisher to appear, planning moon shots days in advance, or chasing the last trace of colour as the hills fade into shadow. It’s less about collecting images and more about working for them.</p>
             <p>This site isn’t about commissions or studio polish. It’s a record of early starts, missed opportunities, occasional small victories and the constant attempt to translate how a place feels, not just how it looks. Landscapes may be my default setting, but I’m always looking for new challenges that force me to see differently.</p>
             <p>All images here are made in Yorkshire, across the UK, and occasionally further afield, using minimal processing and one simple rule: if the moment didn't feel special, it didn't make the cut.</p>
-            <p>Welcome to Scarisbrick Visuals.</p>
+            <p class="about-signoff">Welcome to Scarisbrick Visuals.</p>
                 </div>
             </div>
         </section>
-        
     </main>
-    <footer>
-        <p>&copy; 2026 Chris Scarisbrick. All rights reserved.</p>
-        <div class="social-links">
-        <a href="https://www.facebook.com/chris.scarisbrick/" target="_blank" rel="noopener" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8.5h2.5V6H14c-2 0-3.5 1.6-3.5 3.6V11H8v2.8h2.5V20h3v-6.2h2.5l.4-2.8H13.5V9.1c0-.4.3-.6.5-.6z"></path></svg>
-            <span>Facebook</span>
-        </a>
-        <a href="https://www.instagram.com/chris_landscape_photos" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2.5A1.5 1.5 0 0 0 5.5 7v10A1.5 1.5 0 0 0 7 18.5h10a1.5 1.5 0 0 0 1.5-1.5V7A1.5 1.5 0 0 0 17 5.5H7zm5 3a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4.2-.9a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"></path></svg>
-            <span>Instagram</span>
-        </a>
-    </div>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-mark">Scarisbrick Visual<span class="wordmark-accent">s</span></div>
+            <p class="footer-meta">&copy; 2026 Chris Scarisbrick. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/chris.scarisbrick/" target="_blank" rel="noopener" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8.5h2.5V6H14c-2 0-3.5 1.6-3.5 3.6V11H8v2.8h2.5V20h3v-6.2h2.5l.4-2.8H13.5V9.1c0-.4.3-.6.5-.6z"></path></svg>
+                    <span>Facebook</span>
+                </a>
+                <a href="https://www.instagram.com/chris_landscape_photos" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2.5A1.5 1.5 0 0 0 5.5 7v10A1.5 1.5 0 0 0 7 18.5h10a1.5 1.5 0 0 0 1.5-1.5V7A1.5 1.5 0 0 0 17 5.5H7zm5 3a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4.2-.9a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"></path></svg>
+                    <span>Instagram</span>
+                </a>
+            </div>
+        </div>
     </footer>
-    <script src="script.js"></script>g
+    <script src="script.js"></script>
 </body>
 </html>
-
-

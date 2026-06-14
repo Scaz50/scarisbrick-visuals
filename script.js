@@ -1,4 +1,15 @@
 let exifLookup = null;
+let refreshCaptionExif = null;
+let pendingExifData = null;
+let galleryItemsReady = false;
+let exifFiltersInitialized = false;
+
+const tryInitExifFilters = () => {
+  if (exifFiltersInitialized) return;
+  if (!galleryItemsReady || !pendingExifData) return;
+  exifFiltersInitialized = true;
+  initExifFilters(pendingExifData);
+};
 
 const normalizeImagePath = value => {
   if (!value) return '';
@@ -52,7 +63,7 @@ const formatExposureData = exif => {
   const fNumber = exif.FNumber;
   if (fNumber) {
     const fValue = Number(fNumber);
-    parts.push(`f/${Number.isNaN(fValue) ? fNumber : fValue}`);
+    parts.push(`ƒ/${Number.isNaN(fValue) ? fNumber : fValue}`);
   }
   const shutter = formatShutter(exif.ExposureTime);
   if (shutter) parts.push(shutter);
@@ -66,177 +77,65 @@ const formatExposureData = exif => {
       : focalValue % 1 === 0
         ? focalValue.toFixed(0)
         : focalValue.toFixed(1);
-    parts.push(`${label} mm`);
+    parts.push(`${label}mm`);
   }
-  return parts.join(' • ');
+  return parts.join(' · ');
 };
 
-const addExifOverlay = (figure, img, media) => {
-  if (!figure || !img || !media) return;
-  if (media.querySelector('.exif-info-button')) return;
-  const exif = getExifForImage(img);
-  const exposureLabel = formatExposureData(exif);
-  if (!exposureLabel) return;
-
-  const infoButton = document.createElement('button');
-  infoButton.type = 'button';
-  infoButton.className = 'exif-info-button';
-  infoButton.textContent = 'i';
-  infoButton.setAttribute('aria-label', 'Show exposure details');
-
-  const overlay = document.createElement('div');
-  overlay.className = 'exif-info-overlay';
-  const overlayText = document.createElement('span');
-  overlayText.textContent = exposureLabel;
-  overlay.appendChild(overlayText);
-
-  infoButton.addEventListener('click', event => {
-    event.preventDefault();
-    event.stopPropagation();
-    media.classList.toggle('show-exif-info');
-  });
-
-  overlay.addEventListener('click', event => {
-    event.preventDefault();
-    event.stopPropagation();
-    media.classList.remove('show-exif-info');
-  });
-
-  media.appendChild(infoButton);
-  media.appendChild(overlay);
-};
-
-const applyExifOverlaysToGallery = () => {
-  if (!exifLookup) return;
-  const gallery = document.querySelector('.gallery');
-  if (!gallery) return;
-  const figures = Array.from(gallery.querySelectorAll('.gallery-item'));
-  figures.forEach(figure => {
-    const img = figure.querySelector('img');
-    if (!img) return;
-    let media = figure.querySelector('.gallery-media');
-    if (!media) {
-      media = document.createElement('div');
-      media.className = 'gallery-media';
-      const caption = figure.querySelector('.gallery-caption');
-      figure.insertBefore(media, caption || null);
-      media.appendChild(img);
-    }
-    addExifOverlay(figure, img, media);
-  });
+// Build a "field-log" caption fragment: location/caption text + EXIF read-out.
+const buildFieldLog = (locText, exifLabel) => {
+  const frag = document.createDocumentFragment();
+  const loc = document.createElement('span');
+  loc.className = 'cap-loc';
+  loc.textContent = locText || '';
+  frag.appendChild(loc);
+  if (exifLabel) {
+    const sep = document.createElement('span');
+    sep.className = 'cap-sep';
+    sep.textContent = '·';
+    const exifSpan = document.createElement('span');
+    exifSpan.className = 'cap-exif';
+    exifSpan.textContent = exifLabel;
+    frag.appendChild(sep);
+    frag.appendChild(exifSpan);
+  }
+  return frag;
 };
 
 function initExifFilters(data) {
   const gallery = document.querySelector('.gallery');
-  const portfolio = document.querySelector('#portfolio');
-  const portfolioGrid = portfolio ? portfolio.querySelector('.portfolio-sections') : null;
   const grid = gallery ? gallery.querySelector('.grid') : null;
-  if ((gallery && !grid) || (!gallery && !portfolioGrid)) return;
-  const isPortfolio = Boolean(portfolioGrid && !gallery);
-  let allCaptionsByKey = window.allGalleryCaptionsByKey || {};
-
-  const normalizePath = normalizeImagePath;
+  if (!gallery || !grid) return;
 
   const exifByPath = buildExifLookup(data);
 
   const buildImageItem = img => {
     const src = img.getAttribute('src') || '';
-    const key = normalizePath(src);
+    const key = normalizeImagePath(src);
     const exif = exifByPath.get(key) || null;
     const target = img.closest('.gallery-item') || img;
     return { target, exifEntries: exif ? [exif] : [] };
   };
 
-  const buildAlbumItem = card => {
-    const link = card.querySelector('.album-link');
-    const img = card.querySelector('img');
-    const images = (link && link.dataset.images ? link.dataset.images : img ? img.getAttribute('src') : '')
-      .split('|')
-      .map(src => src.trim())
-      .filter(Boolean);
-    const exifEntries = images
-      .map(src => exifByPath.get(normalizePath(src)))
-      .filter(Boolean);
-    return { target: card, exifEntries };
-  };
+  const items = Array.from(grid.querySelectorAll('img')).map(buildImageItem);
 
-  const items = gallery
-    ? Array.from(grid.querySelectorAll('img')).map(buildImageItem)
-    : Array.from(portfolioGrid.querySelectorAll('.album-card')).map(buildAlbumItem);
-
-  const applyCaptionsFromData = captionsData => {
-    if (!captionsData || typeof captionsData !== 'object') return;
-    const nextCaptions = {};
-    const values = Object.values(captionsData);
-    const isFlatMap = values.some(value => typeof value === 'string');
-
-    if (isFlatMap) {
-      Object.keys(captionsData).forEach(pathKey => {
-        const key = normalizePath(pathKey);
-        if (key) {
-          nextCaptions[key] = captionsData[pathKey];
-        }
-      });
-    } else {
-      Object.keys(captionsData).forEach(pageKey => {
-        const entries = captionsData[pageKey];
-        if (!entries || typeof entries !== 'object') return;
-        Object.keys(entries).forEach(pathKey => {
-          const key = normalizePath(pathKey);
-          if (key) {
-            nextCaptions[key] = entries[pathKey];
-          }
-        });
-      });
-    }
-
-    allCaptionsByKey = nextCaptions;
-    window.allGalleryCaptionsByKey = nextCaptions;
-  };
-
-  const portfolioImages = isPortfolio
-    ? (() => {
-        const imageMap = new Map();
-        Array.from(portfolioGrid.querySelectorAll('.album-link')).forEach(link => {
-          const fallback = link.querySelector('img');
-          const images = (link.dataset.images || (fallback ? fallback.getAttribute('src') : ''))
-            .split('|')
-            .map(src => src.trim())
-            .filter(Boolean);
-          images.forEach(src => {
-            const key = normalizePath(src);
-            if (!key || imageMap.has(key)) return;
-            imageMap.set(key, { src, exif: exifByPath.get(key) || null });
-          });
-        });
-        return Array.from(imageMap.values());
-      })()
-    : [];
-
-  const cameraValues = new Set();
   const lensValues = new Set();
   items.forEach(({ exifEntries }) => {
     exifEntries.forEach(exif => {
-      const camera = [exif.Make, exif.Model].filter(Boolean).join(' ');
-      if (camera) cameraValues.add(camera);
       const lens = exif.LensModel || exif.LensID;
       if (lens) lensValues.add(lens);
     });
   });
 
-    const filters = document.createElement('div');
-    filters.className = 'exif-filters';
-    filters.innerHTML = `
+  const filters = document.createElement('div');
+  filters.className = 'exif-filters';
+  filters.innerHTML = `
     <div class="exif-filters-header">
-      <h3>Filter portfolio by Lens</h3>
+      <h3>Filter by lens</h3>
       <button type="button" class="exif-reset">Reset filters</button>
     </div>
-    <div class="exif-filters-grid">
-      <label class="exif-lens-filter">
-        <div class="exif-lens-groups" role="group" aria-label="Lens"></div>
-        <input type="hidden" name="lens" value="">
-      </label>
-    </div>
+    <div class="exif-lens-groups" role="group" aria-label="Lens"></div>
+    <input type="hidden" name="lens" value="">
   `;
 
   const filterToggle = document.createElement('button');
@@ -252,73 +151,47 @@ function initExifFilters(data) {
     setFilterToggleLabel();
   });
 
-  const heading = gallery ? gallery.querySelector('h2') : portfolio.querySelector('h2');
-  const baseHeadingText = heading ? heading.textContent.trim() : '';
-  if (heading) {
-    const lensToggleRow = document.createElement('div');
-    lensToggleRow.className = 'exif-toggle-row';
-    const lensNote = document.createElement('div');
-    lensNote.className = 'lens-note';
-    lensNote.textContent = 'Photography nerds only';
-    lensToggleRow.appendChild(filterToggle);
-    lensToggleRow.appendChild(lensNote);
-    heading.insertAdjacentElement('afterend', lensToggleRow);
-    lensToggleRow.insertAdjacentElement('afterend', filters);
-  } else {
-    (gallery || portfolio).prepend(filters);
-    const lensToggleRow = document.createElement('div');
-    lensToggleRow.className = 'exif-toggle-row';
-    const lensNote = document.createElement('div');
-    lensNote.className = 'lens-note';
-    lensNote.textContent = 'Photography nerds only';
-    lensToggleRow.appendChild(filterToggle);
-    lensToggleRow.appendChild(lensNote);
-    filters.insertAdjacentElement('beforebegin', lensToggleRow);
-  }
+  const lensNote = document.createElement('div');
+  lensNote.className = 'lens-note';
+  lensNote.textContent = 'Photography nerds only';
+
+  const toggleRow = document.createElement('div');
+  toggleRow.className = 'exif-toggle-row';
+  toggleRow.appendChild(filterToggle);
+  toggleRow.appendChild(lensNote);
+
+  const sectionHead = gallery.querySelector('.section-head');
+  const anchor = sectionHead || grid;
+  anchor.insertAdjacentElement('afterend', toggleRow);
+  toggleRow.insertAdjacentElement('afterend', filters);
 
   const summary = document.createElement('p');
   summary.className = 'exif-summary';
   summary.innerHTML = `Showing <span class="exif-visible-count">${items.length}</span> of ${items.length}`;
-  const summaryTarget = gallery ? grid : portfolioGrid;
-  summaryTarget.insertAdjacentElement('beforebegin', summary);
-
-  let matches = null;
-  let matchesGrid = null;
-  let matchesEmpty = null;
-  if (isPortfolio) {
-    matches = document.createElement('div');
-    matches.className = 'exif-matches';
-    matches.innerHTML = `
-      <p class="exif-matches-empty">Select filters to preview matching images.</p>
-      <div class="exif-matches-grid"></div>
-    `;
-    summary.insertAdjacentElement('afterend', matches);
-    matchesGrid = matches.querySelector('.exif-matches-grid');
-    matchesEmpty = matches.querySelector('.exif-matches-empty');
-  }
+  grid.insertAdjacentElement('beforebegin', summary);
 
   const lensGroups = new Map([
     ['Mavic2Pro 28mm', ['28.0 mm f/2.8', '28.0 mm f/2.8-11.0']]
   ]);
-    const lensLabels = new Map([
-      ['NIKKOR Z 14-24mm f/2.8 S', 'Z 14-24mm f/2.8 S'],
-      ['NIKKOR Z 24-70mm f/2.8 S', 'Z 24-70mm f/2.8 S'],
-      ['NIKKOR Z 70-200mm f/2.8 VR S', 'Z 70-200mm f/2.8 VR S'],
-      ['NIKKOR Z 85mm f/1.8 S', 'Z 85mm f/1.8 S'],
-      ['NIKKOR Z 100-400mm f/4.5-5.6 VR S', 'Z 100-400mm f/4.5-5.6 VR S'],
-      ['NIKKOR Z 180-600mm f/5.6-6.3 VR', 'Z 180-600mm f/5.6-6.3 VR']
-    ]);
-    const lensCategories = [
-      { title: 'Drone', items: ['Mavic2Pro 28mm'] },
-      { title: 'Wide Angle Zoom', items: ['NIKKOR Z 14-24mm f/2.8 S'] },
-      { title: 'Standard Zoom', items: ['NIKKOR Z 24-70mm f/2.8 S'] },
-      {
-        title: 'Telephoto Zoom',
-        items: ['NIKKOR Z 70-200mm f/2.8 VR S', 'NIKKOR Z 100-400mm f/4.5-5.6 VR S']
-      },
-      { title: 'Super Telephoto Zoom', items: ['NIKKOR Z 180-600mm f/5.6-6.3 VR'] },
-      { title: 'Prime', items: ['NIKKOR Z 85mm f/1.8 S'] }
-    ];
+  const lensLabels = new Map([
+    ['NIKKOR Z 14-24mm f/2.8 S', 'Z 14-24mm f/2.8 S'],
+    ['NIKKOR Z 24-70mm f/2.8 S', 'Z 24-70mm f/2.8 S'],
+    ['NIKKOR Z 70-200mm f/2.8 VR S', 'Z 70-200mm f/2.8 VR S'],
+    ['NIKKOR Z 85mm f/1.8 S', 'Z 85mm f/1.8 S'],
+    ['NIKKOR Z 100-400mm f/4.5-5.6 VR S', 'Z 100-400mm f/4.5-5.6 VR S'],
+    ['NIKKOR Z 180-600mm f/5.6-6.3 VR', 'Z 180-600mm f/5.6-6.3 VR']
+  ]);
+  const lensCategories = [
+    { title: 'Drone', items: ['Mavic2Pro 28mm'] },
+    { title: 'Wide Angle Zoom', items: ['NIKKOR Z 14-24mm f/2.8 S'] },
+    { title: 'Standard Zoom', items: ['NIKKOR Z 24-70mm f/2.8 S'] },
+    {
+      title: 'Telephoto Zoom',
+      items: ['NIKKOR Z 70-200mm f/2.8 VR S', 'NIKKOR Z 100-400mm f/4.5-5.6 VR S']
+    },
+    { title: 'Super Telephoto Zoom', items: ['NIKKOR Z 180-600mm f/5.6-6.3 VR'] },
+    { title: 'Prime', items: ['NIKKOR Z 85mm f/1.8 S'] }
+  ];
   const lensOrder = [
     'NIKKOR Z 14-24mm f/2.8 S',
     'NIKKOR Z 24-70mm f/2.8 S',
@@ -327,215 +200,114 @@ function initExifFilters(data) {
     'NIKKOR Z 100-400mm f/4.5-5.6 VR S',
     'NIKKOR Z 180-600mm f/5.6-6.3 VR'
   ];
-    const lensButtons = filters.querySelector('.exif-lens-groups');
-    const lensInput = filters.querySelector('[name="lens"]');
-    const groupedLensValues = new Set(Array.from(lensGroups.values()).flat());
-    const lensesToRender = [
-      ...Array.from(lensGroups.keys()).filter(label => lensGroups.get(label).some(value => lensValues.has(value))),
-      ...lensOrder.filter(value => lensValues.has(value)),
-      ...Array.from(lensValues)
-        .filter(value => !groupedLensValues.has(value) && !lensOrder.includes(value))
-        .sort()
-    ];
 
-    const buildLensButton = value => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'exif-lens-button';
-      button.dataset.value = value;
-      button.textContent = lensLabels.get(value) || value;
-      button.setAttribute('aria-pressed', 'false');
-      return button;
-    };
+  const lensButtons = filters.querySelector('.exif-lens-groups');
+  const lensInput = filters.querySelector('[name="lens"]');
+  const groupedLensValues = new Set(Array.from(lensGroups.values()).flat());
+  const lensesToRender = [
+    ...Array.from(lensGroups.keys()).filter(label => lensGroups.get(label).some(value => lensValues.has(value))),
+    ...lensOrder.filter(value => lensValues.has(value)),
+    ...Array.from(lensValues)
+      .filter(value => !groupedLensValues.has(value) && !lensOrder.includes(value))
+      .sort()
+  ];
 
-    const renderLensGroup = (title, items) => {
-      const filtered = items.filter(item => lensesToRender.includes(item));
-      if (filtered.length === 0) return;
-      const group = document.createElement('div');
-      group.className = 'exif-lens-group';
-      const heading = document.createElement('h4');
-      heading.textContent = title;
-      group.appendChild(heading);
-      const buttons = document.createElement('div');
-      buttons.className = 'exif-lens-buttons';
-      filtered.forEach(item => buttons.appendChild(buildLensButton(item)));
-      group.appendChild(buttons);
-      lensButtons.appendChild(group);
-      return filtered;
-    };
+  const buildLensButton = value => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'exif-lens-button';
+    button.dataset.value = value;
+    button.textContent = lensLabels.get(value) || value;
+    button.setAttribute('aria-pressed', 'false');
+    return button;
+  };
 
-    const usedLabels = new Set();
-    lensCategories.forEach(category => {
-      const added = renderLensGroup(category.title, category.items) || [];
-      added.forEach(item => usedLabels.add(item));
-    });
-    const extras = lensesToRender.filter(item => !usedLabels.has(item));
-    if (extras.length > 0) {
-      renderLensGroup('Other', extras);
+  const renderLensGroup = (title, items) => {
+    const filtered = items.filter(item => lensesToRender.includes(item));
+    if (filtered.length === 0) return [];
+    const group = document.createElement('div');
+    group.className = 'exif-lens-group';
+    const heading = document.createElement('h4');
+    heading.textContent = title;
+    group.appendChild(heading);
+    const buttons = document.createElement('div');
+    buttons.className = 'exif-lens-buttons';
+    filtered.forEach(item => buttons.appendChild(buildLensButton(item)));
+    group.appendChild(buttons);
+    lensButtons.appendChild(group);
+    return filtered;
+  };
+
+  const usedLabels = new Set();
+  lensCategories.forEach(category => {
+    const added = renderLensGroup(category.title, category.items);
+    added.forEach(item => usedLabels.add(item));
+  });
+  const extras = lensesToRender.filter(item => !usedLabels.has(item));
+  if (extras.length > 0) {
+    renderLensGroup('Other', extras);
+  }
+
+  const matchesExif = (exif, values) => {
+    const lens = exif.LensModel || exif.LensID || '';
+    if (values.lens) {
+      const group = lensGroups.get(values.lens);
+      if (group) {
+        if (!group.includes(lens)) return false;
+      } else if (lens !== values.lens) {
+        return false;
+      }
     }
-
-  const inputs = Array.from(filters.querySelectorAll('input, select'));
-  const toNumber = value => {
-    const parsed = parseFloat(value);
-    return Number.isNaN(parsed) ? null : parsed;
+    return true;
   };
-  const dedupeImagesByFilename = items => {
-    const seen = new Set();
-    return items.filter(item => {
-      const src = item && item.src ? item.src : '';
-      if (!src) return false;
-      const name = decodeURIComponent(src).split('/').pop().toLowerCase();
-      if (!name || seen.has(name)) return false;
-      seen.add(name);
-      return true;
-    });
-  };
-
-  const isFilterActive = values =>
-    Object.values(values).some(value => value !== null && value !== '');
-
-  const getLensLabel = value => lensLabels.get(value) || value;
 
   const applyFilters = () => {
-    const values = {
-      lens: lensInput ? lensInput.value : ''
-    };
-
-    const active = isFilterActive(values);
+    const values = { lens: lensInput ? lensInput.value : '' };
+    const active = Boolean(values.lens);
     document.body.classList.toggle('show-exif-results', active);
+    grid.classList.toggle('is-filtered', active);
+
     let visible = 0;
-    if (isPortfolio && heading && baseHeadingText) {
-      heading.textContent = values.lens ? `${baseHeadingText} (${getLensLabel(values.lens)})` : baseHeadingText;
-    }
-    if (!isPortfolio && grid) {
-      grid.classList.toggle('is-filtered', active);
-    }
-
-    const matchesExif = exif => {
-      const lens = exif.LensModel || exif.LensID || '';
-
-      if (values.lens) {
-        const group = lensGroups.get(values.lens);
-        if (group) {
-          if (!group.includes(lens)) return false;
-        } else if (lens !== values.lens) {
-          return false;
-        }
-      }
-      return true;
-    };
-
-    let matchImages = [];
-    if (isPortfolio && active) {
-      matchImages = dedupeImagesByFilename(
-        portfolioImages.filter(item => item.exif && matchesExif(item.exif))
-      );
-    }
-
-    const hidePortfolioTiles = isPortfolio && active;
     items.forEach(({ target, exifEntries }) => {
-      let match = true;
-      if (active) {
-        match = exifEntries.length > 0 && exifEntries.some(matchesExif);
-      }
-
-      if (hidePortfolioTiles) {
-        target.style.display = 'none';
-      } else {
-        target.style.display = match ? '' : 'none';
-        if (match) visible += 1;
-      }
+      const match = !active || (exifEntries.length > 0 && exifEntries.some(exif => matchesExif(exif, values)));
+      target.style.display = match ? '' : 'none';
+      if (match) visible += 1;
     });
-
-    if (isPortfolio && matches && matchesGrid && matchesEmpty) {
-      matchesGrid.textContent = '';
-      if (!active) {
-        matchesEmpty.textContent = 'Select filters to preview matching images.';
-        matchesEmpty.style.display = '';
-        matchesGrid.style.display = 'none';
-      } else if (matchImages.length === 0) {
-        matchesEmpty.textContent = 'No images match these filters.';
-        matchesEmpty.style.display = '';
-        matchesGrid.style.display = 'none';
-      } else {
-        matchesEmpty.style.display = 'none';
-        matchesGrid.style.display = 'grid';
-        matchImages.forEach(({ src }) => {
-          const img = document.createElement('img');
-          img.src = src;
-          img.alt = 'Filtered image';
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          const captionsByKey = window.galleryCaptionsByKey || allCaptionsByKey;
-          const captionKey = normalizePath(src);
-          if (captionsByKey[captionKey]) {
-            img.dataset.caption = captionsByKey[captionKey];
-          }
-          matchesGrid.appendChild(img);
-        });
-      }
-
-      const shownImages = active ? matchImages.length : portfolioImages.length;
-      summary.innerHTML = `Showing <span class="exif-visible-count">${shownImages}</span> of ${portfolioImages.length} images`;
-    } else {
-      summary.innerHTML = `Showing <span class="exif-visible-count">${visible}</span> of ${items.length}`;
-    }
+    summary.innerHTML = `Showing <span class="exif-visible-count">${visible}</span> of ${items.length}`;
   };
 
-  inputs.forEach(input => {
-    input.addEventListener('input', applyFilters);
-    input.addEventListener('change', applyFilters);
-  });
+  const setActiveLens = value => {
+    if (!lensInput || !lensButtons) return;
+    lensInput.value = value || '';
+    Array.from(lensButtons.querySelectorAll('button')).forEach(button => {
+      const isActive = button.dataset.value === lensInput.value;
+      button.classList.toggle('is-active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
+    });
+  };
 
-  fetch('data/captions.json', { cache: 'no-store' })
-    .then(response => (response.ok ? response.json() : null))
-    .then(captionsData => {
-      if (captionsData) {
-        applyCaptionsFromData(captionsData);
-        applyFilters();
-      }
-    })
-    .catch(() => {});
-
-    const setActiveLens = value => {
-      if (!lensInput || !lensButtons) return;
-      lensInput.value = value || '';
-      Array.from(lensButtons.querySelectorAll('button')).forEach(button => {
-        const isActive = button.dataset.value === lensInput.value;
-        button.classList.toggle('is-active', isActive);
-        button.setAttribute('aria-pressed', String(isActive));
-      });
-    };
-
-    if (lensButtons) {
-      lensButtons.addEventListener('click', event => {
-        const button = event.target.closest('button');
-        if (!button || !lensButtons.contains(button)) return;
-        const nextValue = button.dataset.value;
-        const shouldClear = lensInput && lensInput.value === nextValue;
-        setActiveLens(shouldClear ? '' : nextValue);
-        applyFilters();
-      });
-    }
+  if (lensButtons) {
+    lensButtons.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || !lensButtons.contains(button)) return;
+      const nextValue = button.dataset.value;
+      const shouldClear = lensInput && lensInput.value === nextValue;
+      setActiveLens(shouldClear ? '' : nextValue);
+      applyFilters();
+    });
+  }
 
   filters.querySelector('.exif-reset').addEventListener('click', () => {
-    inputs.forEach(input => {
-      if (input.tagName === 'SELECT') {
-        input.value = '';
-      } else {
-        input.value = '';
-      }
-    });
     setActiveLens('');
     applyFilters();
   });
 
   setActiveLens('');
   applyFilters();
-};
+}
 
-// Load EXIF data for future filtering.
-const EXIF_DATA_URL = 'data/exif.json?v=20260131';
+// Load EXIF data for captions and lens filtering.
+const EXIF_DATA_URL = 'data/exif.json?v=20260614';
 fetch(EXIF_DATA_URL)
   .then(response => {
     if (!response.ok) {
@@ -546,8 +318,9 @@ fetch(EXIF_DATA_URL)
   .then(data => {
     window.exifData = data;
     exifLookup = buildExifLookup(data);
-    initExifFilters(data);
-    applyExifOverlaysToGallery();
+    pendingExifData = data;
+    if (refreshCaptionExif) refreshCaptionExif();
+    tryInitExifFilters();
   })
   .catch(error => {
     console.warn(error.message);
@@ -563,7 +336,7 @@ const initGalleryCaptions = async () => {
   const storageKey = `galleryCaptions:${pageKey}`;
   const tagsStorageKey = `galleryTags:${pageKey}`;
   const normalizeSrc = normalizeImagePath;
-  const galleryHeading = gallery ? gallery.querySelector('h2') : null;
+  const galleryHeading = gallery.querySelector('h2');
   const defaultTag = galleryHeading
     ? galleryHeading.textContent.replace(/\s+Gallery\s*$/i, '').trim()
     : '';
@@ -660,10 +433,7 @@ const initGalleryCaptions = async () => {
 
   const captionEntries = [];
   const tagEntries = [];
-  const updateEmptyState = caption => {
-    const empty = !caption.textContent.trim();
-    caption.classList.toggle('is-empty', empty);
-  };
+  let isEditing = false;
   const updateTagsEmptyState = (field, hasTags) => {
     field.classList.toggle('is-empty', !hasTags);
   };
@@ -795,6 +565,19 @@ const initGalleryCaptions = async () => {
     updateTagsEmptyState(entry.tagsField, tagList.length > 0);
   }
 
+  function renderCaption(entry) {
+    const captionText = (captions[entry.key] || '').trim();
+    const exif = exifLookup ? exifLookup.get(entry.key) : null;
+    const exifLabel = formatExposureData(exif);
+    entry.exifLabel = exifLabel;
+    entry.caption.innerHTML = '';
+    entry.caption.appendChild(buildFieldLog(captionText, exifLabel));
+    entry.caption.classList.toggle('is-empty', !captionText && !exifLabel);
+    entry.img.dataset.caption = captionText;
+    const loc = entry.caption.querySelector('.cap-loc');
+    if (loc) loc.contentEditable = String(isEditing);
+  }
+
   const images = Array.from(grid.querySelectorAll('img'));
   images.forEach(img => {
     const existingFigure = img.closest('figure.gallery-item');
@@ -807,9 +590,6 @@ const initGalleryCaptions = async () => {
 
     const caption = document.createElement('figcaption');
     caption.className = 'gallery-caption';
-    caption.textContent = captions[key] || '';
-    updateEmptyState(caption);
-    img.dataset.caption = caption.textContent;
 
     const tagsField = document.createElement('div');
     tagsField.className = 'gallery-tags';
@@ -821,14 +601,14 @@ const initGalleryCaptions = async () => {
     if (defaultTag) {
       nextTags.add(defaultTag);
     }
-      const mergedTags = Array.from(nextTags);
-      if (mergedTags.length > 0 && mergedTags.join(', ') !== currentTags.join(', ')) {
-        tags[key] = joinTags(mergedTags);
-        if (!localTags[key]) {
-          localTags[key] = tags[key];
-        }
-        allTagsByKey[key] = parseTags(tags[key]);
+    const mergedTags = Array.from(nextTags);
+    if (mergedTags.length > 0 && mergedTags.join(', ') !== currentTags.join(', ')) {
+      tags[key] = joinTags(mergedTags);
+      if (!localTags[key]) {
+        localTags[key] = tags[key];
       }
+      allTagsByKey[key] = parseTags(tags[key]);
+    }
     img.dataset.tags = tags[key] || '';
 
     const media = document.createElement('div');
@@ -839,12 +619,20 @@ const initGalleryCaptions = async () => {
     media.appendChild(img);
     figure.appendChild(caption);
     figure.appendChild(tagsField);
-    captionEntries.push({ caption, key, img });
+    const entry = { caption, key, img };
+    captionEntries.push(entry);
+    renderCaption(entry);
     const tagEntry = { tagsField, key, img, tagsInput: null, tagsSelect: null };
     tagEntries.push(tagEntry);
     renderTags(tagEntry);
-    addExifOverlay(figure, img, media);
   });
+
+  refreshCaptionExif = () => {
+    captionEntries.forEach(renderCaption);
+  };
+
+  galleryItemsReady = true;
+  tryInitExifFilters();
 
   const saveCaptions = () => {
     localStorage.setItem(storageKey, JSON.stringify(localCaptions));
@@ -853,7 +641,6 @@ const initGalleryCaptions = async () => {
     localStorage.setItem(tagsStorageKey, JSON.stringify(localTags));
   };
 
-  let isEditing = false;
   const toggleButton = toolbar.querySelector('.caption-toggle');
   const saveRepoButton = toolbar.querySelector('.caption-save');
   const status = toolbar.querySelector('.caption-status');
@@ -864,44 +651,31 @@ const initGalleryCaptions = async () => {
     document.body.classList.toggle('show-caption-editor', isEditing);
     gallery.classList.toggle('caption-editing', isEditing);
     toggleButton.textContent = isEditing ? 'Done editing' : 'Edit metadata';
-    captionEntries.forEach(({ caption }) => {
-      caption.setAttribute('contenteditable', isEditing ? 'true' : 'false');
-      caption.setAttribute('role', 'textbox');
-      caption.setAttribute('aria-label', 'Caption');
-      updateEmptyState(caption);
+    captionEntries.forEach(entry => {
+      const loc = entry.caption.querySelector('.cap-loc');
+      if (loc) loc.contentEditable = String(isEditing);
     });
     tagEntries.forEach(entry => {
       renderTags(entry);
     });
   };
-  const syncTagInputs = () => {
-    tagEntries.forEach(entry => {
-      if (entry.tagsInput) {
-        entry.tagsInput.disabled = !canEditTags();
-      }
-      if (entry.tagsSelect) {
-        entry.tagsSelect.disabled = !canEditTags();
-      }
-    });
-  };
 
-  captionEntries.forEach(({ caption, key, img }) => {
-    caption.addEventListener('input', () => {
-      const value = caption.textContent.trim();
+  captionEntries.forEach(entry => {
+    entry.caption.addEventListener('input', event => {
+      if (!event.target.classList.contains('cap-loc')) return;
+      const value = event.target.textContent.trim();
       if (value) {
-        localCaptions[key] = value;
+        localCaptions[entry.key] = value;
       } else {
-        delete localCaptions[key];
+        delete localCaptions[entry.key];
       }
       captions = {
         ...normalizeCaptions(sharedCaptions),
         ...normalizeCaptions(localCaptions)
       };
       window.galleryCaptionsByKey = captions;
-      if (img) {
-        img.dataset.caption = value;
-      }
-      updateEmptyState(caption);
+      entry.img.dataset.caption = value;
+      entry.caption.classList.toggle('is-empty', !value && !entry.exifLabel);
       saveCaptions();
       status.textContent = 'Saved locally. Download to publish.';
     });
@@ -909,15 +683,15 @@ const initGalleryCaptions = async () => {
 
   function applyTagValue(entry, value) {
     const normalized = joinTags(uniqueTags(parseTags(value)));
-      if (normalized) {
-        localTags[entry.key] = normalized;
-        tags[entry.key] = normalized;
-        allTagsByKey[entry.key] = parseTags(normalized);
-      } else {
-        delete localTags[entry.key];
-        delete tags[entry.key];
-        delete allTagsByKey[entry.key];
-      }
+    if (normalized) {
+      localTags[entry.key] = normalized;
+      tags[entry.key] = normalized;
+      allTagsByKey[entry.key] = parseTags(normalized);
+    } else {
+      delete localTags[entry.key];
+      delete tags[entry.key];
+      delete allTagsByKey[entry.key];
+    }
     window.galleryTagsByKey = tags;
     if (entry.img) {
       entry.img.dataset.tags = normalized;
@@ -1018,344 +792,76 @@ const initGalleryCaptions = async () => {
 
 initGalleryCaptions();
 
-// Album preview rotator (home page)
-const albumLinks = Array.from(document.querySelectorAll('.album-link'));
-if (albumLinks.length > 0) {
-  const albums = albumLinks
-    .map(link => {
-      const img = link.querySelector('img');
-      const images = (link.dataset.images || '')
-        .split('|')
-        .map(src => src.trim())
-        .filter(Boolean);
-      if (!img || images.length < 2) return null;
-      const href = link.getAttribute('href') || '';
-      const startOffset = href.includes('landscapes-cityscapes-gallery.html') ? 15 : 0;
-      let frame = link.querySelector('.album-image-frame');
-      let currentImg = img;
-      let nextImg = link.querySelector('img.is-next');
-      if (!frame) {
-        frame = document.createElement('span');
-        frame.className = 'album-image-frame';
-        currentImg.classList.add('album-image', 'is-current');
-        currentImg.parentNode.insertBefore(frame, currentImg);
-        frame.appendChild(currentImg);
-        nextImg = currentImg.cloneNode(false);
-        nextImg.classList.add('album-image', 'is-next');
-        frame.appendChild(nextImg);
-      } else {
-        currentImg.classList.add('album-image', 'is-current');
-        if (nextImg) nextImg.classList.add('album-image', 'is-next');
-      }
-      const loaded = new Set();
-      images.forEach(src => {
-        const preload = new Image();
-        preload.onload = () => loaded.add(src);
-        preload.src = src;
-      });
-      return { frame, currentImg, nextImg, images, loaded, startOffset };
-    })
-    .filter(Boolean);
+// Mobile nav menu
+const navToggle = document.querySelector('.nav-toggle');
+if (navToggle) {
+  const closeNav = () => {
+    document.body.classList.remove('nav-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  };
 
-  if (albums.length > 0) {
-    const displayDuration = 4096;
-    const slideDuration = 600;
-    let globalIndex = 0;
+  navToggle.addEventListener('click', () => {
+    const isOpen = document.body.classList.toggle('nav-open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
 
-    const ensureLoaded = (src, loaded) =>
-      new Promise(resolve => {
-        if (loaded.has(src)) {
-          resolve(true);
-          return;
-        }
-        const preload = new Image();
-        preload.onload = () => {
-          loaded.add(src);
-          resolve(true);
-        };
-        preload.onerror = () => resolve(false);
-        preload.src = src;
-      });
+  document.querySelectorAll('nav.site-index a').forEach(link => {
+    link.addEventListener('click', closeNav);
+  });
+}
 
-    const ensureDecoded = img =>
-      new Promise(resolve => {
-        if (!img) {
-          resolve();
-          return;
-        }
-        if (img.decode) {
-          img.decode().then(resolve).catch(resolve);
-          return;
-        }
-        if (img.complete) {
-          resolve();
-          return;
-        }
-        img.onload = () => resolve();
-        img.onerror = () => resolve();
-      });
+// Nav active-state
+const navBar = document.querySelector('nav.site-index');
+if (navBar) {
+  const navLinks = Array.from(navBar.querySelectorAll('a')).filter(link => !link.closest('.dropdown'));
+  const setActive = link => {
+    navLinks.forEach(l => l.classList.remove('is-active'));
+    if (link) link.classList.add('is-active');
+  };
 
-    const advanceAlbums = async () => {
-      globalIndex += 1;
-      const nextBatch = albums.map(album => {
-        const next = (globalIndex + album.startOffset) % album.images.length;
-        return { album, src: album.images[next] };
-      });
-
-      await Promise.all(
-        nextBatch.map(({ album, src }) => ensureLoaded(src, album.loaded))
+  const path = window.location.pathname.split('/').pop() || 'index.html';
+  if (path.endsWith('-gallery.html')) {
+    setActive(navLinks.find(link => (link.getAttribute('href') || '').includes('#index')));
+  } else if (path === 'contact.html') {
+    setActive(navLinks.find(link => link.getAttribute('href') === 'contact.html'));
+  } else {
+    const sections = ['index', 'about'].map(id => document.getElementById(id)).filter(Boolean);
+    if (sections.length > 0) {
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const link = navLinks.find(l => (l.getAttribute('href') || '').endsWith(`#${entry.target.id}`));
+            if (link) setActive(link);
+          });
+        },
+        { rootMargin: '-40% 0px -55% 0px' }
       );
-
-      nextBatch.forEach(({ album, src }) => {
-        if (album.nextImg) album.nextImg.src = src;
-      });
-      await Promise.all(nextBatch.map(({ album }) => ensureDecoded(album.nextImg)));
-      albums.forEach(({ frame }) => frame.classList.add('is-sliding'));
-      setTimeout(() => {
-        nextBatch.forEach(({ album }) => {
-          if (!album.currentImg || !album.nextImg) return;
-          album.currentImg.classList.remove('is-current');
-          album.currentImg.classList.add('is-next');
-          album.nextImg.classList.remove('is-next');
-          album.nextImg.classList.add('is-current');
-          [album.currentImg, album.nextImg] = [album.nextImg, album.currentImg];
-        });
-        albums.forEach(({ frame }) => {
-          frame.classList.add('is-resetting');
-          frame.classList.remove('is-sliding');
-          void frame.offsetWidth;
-          frame.classList.remove('is-resetting');
-        });
-      }, slideDuration);
-    };
-
-    const scheduleNext = async () => {
-      await new Promise(resolve => setTimeout(resolve, displayDuration));
-      await advanceAlbums();
-      scheduleNext();
-    };
-
-    scheduleNext();
+      sections.forEach(section => observer.observe(section));
+    }
   }
 }
 
-// Mobile portfolio overlay
-const dropdownToggle = document.querySelector('.has-dropdown > a');
-const dropdownLinks = Array.from(document.querySelectorAll('.dropdown a'));
-if (dropdownToggle && dropdownLinks.length > 0) {
-  const overlay = document.createElement('div');
-  overlay.className = 'portfolio-overlay';
-  overlay.innerHTML = `
-    <div class="portfolio-panel" role="dialog" aria-modal="true" aria-label="Portfolio">
-      <button class="portfolio-close" type="button" aria-label="Close">×</button>
-      <h3>Portfolio</h3>
-      <div class="portfolio-list"></div>
-    </div>
-  `;
-  document.body.appendChild(overlay);
-
-  const list = overlay.querySelector('.portfolio-list');
-  dropdownLinks.forEach(link => {
-    const clone = link.cloneNode(true);
-    clone.addEventListener('click', () => {
-      overlay.classList.remove('is-open');
-    });
-    list.appendChild(clone);
-  });
-
-  const closeBtn = overlay.querySelector('.portfolio-close');
-  const closeOverlay = () => overlay.classList.remove('is-open');
-  closeBtn.addEventListener('click', closeOverlay);
-  overlay.addEventListener('click', event => {
-    if (event.target === overlay) {
-      closeOverlay();
-    }
-  });
-
-  dropdownToggle.addEventListener('click', event => {
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      event.preventDefault();
-      overlay.classList.add('is-open');
-    }
-  });
-}
-
-// Nav underline hover
-const navBar = document.querySelector('nav');
-if (navBar) {
-  const navLinks = Array.from(navBar.querySelectorAll('a')).filter(
-    link => !link.closest('.dropdown')
-  );
-  let activeLink = null;
-  let hoverLink = null;
-
-  const updateUnderline = link => {
-    const navRect = navBar.getBoundingClientRect();
-    const linkRect = link.getBoundingClientRect();
-    navBar.style.setProperty('--underline-left', `${linkRect.left - navRect.left}px`);
-    navBar.style.setProperty('--underline-width', `${linkRect.width}px`);
-    navBar.classList.add('is-underline');
-  };
-
-  const clearUnderline = () => {
-    if (hoverLink) {
-      updateUnderline(hoverLink);
-      return;
-    }
-    if (activeLink) {
-      updateUnderline(activeLink);
-      return;
-    }
-    navBar.classList.remove('is-underline');
-    navBar.style.setProperty('--underline-width', '0px');
-  };
-
-  const setActiveFromLocation = () => {
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    if (currentPath.endsWith('-gallery.html')) {
-      const portfolioLink = navLinks.find(link => {
-        const href = link.getAttribute('href') || '';
-        return href === 'index.html#portfolio' || href === '#portfolio';
-      });
-      if (portfolioLink) {
-        activeLink = portfolioLink;
-        updateUnderline(portfolioLink);
-        return;
-      }
-    }
-    const match = navLinks.find(link => {
-      const href = link.getAttribute('href') || '';
-      return href === currentPath || (currentPath === 'index.html' && href === 'index.html');
-    });
-    if (match) {
-      activeLink = match;
-      updateUnderline(match);
-    }
-  };
-
-  const setActiveFromScroll = () => {
-    const path = window.location.pathname.split('/').pop() || 'index.html';
-    if (path !== 'index.html') return;
-    const sections = ['portfolio', 'about']
-      .map(id => document.getElementById(id))
-      .filter(Boolean);
-    let current = 'home';
-    const marker = navBar.offsetHeight + 20;
-    sections.forEach(section => {
-      const rect = section.getBoundingClientRect();
-      if (rect.top <= marker && rect.bottom > marker) {
-        current = section.id;
-      }
-    });
-    const scrollBottom = window.scrollY + window.innerHeight;
-    const docHeight = document.documentElement.scrollHeight;
-    if (docHeight - scrollBottom < 80) {
-      current = 'about';
-    }
-    let target = null;
-    if (current === 'home') {
-      target = navLinks.find(link => link.getAttribute('href') === 'index.html');
-    } else {
-      target = navLinks.find(link => {
-        const href = link.getAttribute('href') || '';
-        return href === `#${current}` || href === `index.html#${current}`;
-      });
-    }
-    if (target) {
-      activeLink = target;
-      updateUnderline(target);
-    }
-  };
-
-  navLinks.forEach(link => {
-    link.addEventListener('mouseenter', () => {
-      hoverLink = link;
-      updateUnderline(link);
-    });
-    link.addEventListener('focus', () => {
-      hoverLink = link;
-      updateUnderline(link);
-    });
-  });
-
-  navBar.addEventListener('mouseleave', () => {
-    hoverLink = null;
-    clearUnderline();
-  });
-  navBar.addEventListener('focusout', event => {
-    if (!navBar.contains(event.relatedTarget)) {
-      hoverLink = null;
-      clearUnderline();
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    if (activeLink) updateUnderline(activeLink);
-  });
-
-  setActiveFromLocation();
-  window.addEventListener('scroll', setActiveFromScroll, { passive: true });
-}
-
-// Mobile scroll reveal for portfolio tiles
-const revealCards = Array.from(document.querySelectorAll('.album-card'));
-if (revealCards.length > 0) {
-  const mobileQuery = window.matchMedia('(max-width: 760px)');
-  let revealObserver = null;
-
-  const applyMobileReveal = () => {
-    if (!mobileQuery.matches) {
-      if (revealObserver) {
-        revealObserver.disconnect();
-        revealObserver = null;
-      }
-      revealCards.forEach(card => {
-        card.classList.remove('reveal', 'is-visible');
-      });
-      return;
-    }
-
-    revealCards.forEach(card => card.classList.add('reveal'));
-    if (!revealObserver) {
-      revealObserver = new IntersectionObserver(
-        entries => {
-          entries.forEach(entry => {
-            entry.target.classList.toggle('is-visible', entry.isIntersecting);
-          });
-        },
-        { threshold: 0.2 }
-      );
-    }
-
-    revealObserver.disconnect();
-    revealCards.forEach(card => revealObserver.observe(card));
-  };
-
-  applyMobileReveal();
-  mobileQuery.addEventListener('change', applyMobileReveal);
-}
-
 // Gallery lightbox
-const hasLightboxTargets = Boolean(document.querySelector('.grid') || document.querySelector('.album-card'));
+const hasLightboxTargets = Boolean(document.querySelector('.grid'));
 if (hasLightboxTargets) {
   const lightbox = document.createElement('div');
   lightbox.className = 'lightbox';
   lightbox.setAttribute('aria-hidden', 'true');
   lightbox.innerHTML = `
-    <button class="lightbox-close" aria-label="Close">X</button>
-    <button class="lightbox-info-toggle" aria-label="Show exposure details">i</button>
+    <button class="lightbox-close" aria-label="Close">×</button>
     <button class="lightbox-prev" aria-label="Previous">&lt;</button>
     <img src="" alt="Gallery image" />
+    <div class="lightbox-counter"><span class="current"></span> / <span class="total"></span></div>
     <div class="lightbox-caption" aria-live="polite"></div>
-    <div class="lightbox-exif" aria-live="polite"><span></span></div>
     <button class="lightbox-next" aria-label="Next">&gt;</button>
   `;
   document.body.appendChild(lightbox);
 
   const lightboxImg = lightbox.querySelector('img');
   const lightboxCaption = lightbox.querySelector('.lightbox-caption');
-  const lightboxInfoToggle = lightbox.querySelector('.lightbox-info-toggle');
-  const lightboxExif = lightbox.querySelector('.lightbox-exif');
+  const lightboxCurrent = lightbox.querySelector('.lightbox-counter .current');
+  const lightboxTotal = lightbox.querySelector('.lightbox-counter .total');
   const closeBtn = lightbox.querySelector('.lightbox-close');
   const prevBtn = lightbox.querySelector('.lightbox-prev');
   const nextBtn = lightbox.querySelector('.lightbox-next');
@@ -1365,88 +871,61 @@ if (hasLightboxTargets) {
   const getLightboxImages = () =>
     Array.from(document.querySelectorAll('.grid img, .exif-matches-grid img'));
 
-  const normalizeCaptionKey = value => {
-    if (!value) return '';
-    const normalized = decodeURIComponent(String(value)).replace(/\\/g, '/');
-    const imagesIndex = normalized.toLowerCase().lastIndexOf('/images/');
-    if (imagesIndex >= 0) {
-      return normalized.slice(imagesIndex + 1).toLowerCase();
-    }
-    return normalized.replace(/^\/+/, '').toLowerCase();
-  };
-
   const getCaptionForImage = target => {
     if (!target) return '';
     const datasetCaption = target.getAttribute('data-caption') || '';
     if (datasetCaption.trim()) return datasetCaption.trim();
     const figure = target.closest('figure');
     if (figure) {
-      const figcaption = figure.querySelector('.gallery-caption');
-      if (figcaption && figcaption.textContent.trim()) {
-        return figcaption.textContent.trim();
+      const loc = figure.querySelector('.gallery-caption .cap-loc');
+      if (loc && loc.textContent.trim()) {
+        return loc.textContent.trim();
       }
     }
-    const captionsByKey = window.galleryCaptionsByKey || window.allGalleryCaptionsByKey || {};
+    const captionsByKey = window.galleryCaptionsByKey || {};
     const fullSrc = target.getAttribute('data-full') || target.getAttribute('src');
-    const key = normalizeCaptionKey(fullSrc);
+    const key = normalizeImagePath(fullSrc);
     return captionsByKey[key] || '';
   };
 
-  const setLightboxExif = target => {
-    if (!lightboxExif || !lightboxInfoToggle) return;
-    const exif = getExifForImage(target);
-    const exposureLabel = formatExposureData(exif);
-    const textTarget = lightboxExif.querySelector('span');
-    if (exposureLabel) {
-      textTarget.textContent = exposureLabel;
-      lightboxInfoToggle.style.display = '';
-    } else {
-      textTarget.textContent = '';
-      lightboxInfoToggle.style.display = 'none';
-      lightbox.classList.remove('is-exif-open');
-    }
-  };
+  const pad = (value, total) => String(value).padStart(String(total).length, '0');
 
-  const setLightboxCaption = target => {
-    if (!lightboxCaption) return;
-    const caption = getCaptionForImage(target);
-    lightboxCaption.textContent = caption;
-    lightboxCaption.classList.toggle('is-empty', !caption);
+  const setLightboxContent = target => {
+    const fullSrc = target.getAttribute('data-full') || target.getAttribute('src');
+    const alt = target.getAttribute('alt') || 'Gallery image';
+    lightboxImg.setAttribute('src', fullSrc);
+    lightboxImg.setAttribute('alt', alt);
+
+    const captionText = getCaptionForImage(target);
+    const exifLabel = formatExposureData(getExifForImage(target));
+    lightboxCaption.innerHTML = '';
+    lightboxCaption.appendChild(buildFieldLog(captionText, exifLabel));
+    lightboxCaption.classList.toggle('is-empty', !captionText && !exifLabel);
+
+    lightboxCurrent.textContent = pad(currentIndex + 1, galleryImages.length);
+    lightboxTotal.textContent = galleryImages.length;
   };
 
   function openLightbox(index, images) {
     galleryImages = images || getLightboxImages();
     if (galleryImages.length === 0) return;
     currentIndex = index;
-    const target = galleryImages[currentIndex];
-    const fullSrc = target.getAttribute('data-full') || target.getAttribute('src');
-    const alt = target.getAttribute('alt') || 'Gallery image';
-    lightboxImg.setAttribute('src', fullSrc);
-    lightboxImg.setAttribute('alt', alt);
-    setLightboxCaption(target);
-    setLightboxExif(target);
+    setLightboxContent(galleryImages[currentIndex]);
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('no-scroll');
+    document.body.classList.add('no-scroll', 'lightbox-open');
   }
 
   function closeLightbox() {
     lightbox.classList.remove('is-open');
-    lightbox.classList.remove('is-exif-open');
     lightbox.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('no-scroll');
+    document.body.classList.remove('no-scroll', 'lightbox-open');
   }
 
   function stepLightbox(delta) {
     if (galleryImages.length === 0) return;
     currentIndex = (currentIndex + delta + galleryImages.length) % galleryImages.length;
-    const target = galleryImages[currentIndex];
-    const fullSrc = target.getAttribute('data-full') || target.getAttribute('src');
-    const alt = target.getAttribute('alt') || 'Gallery image';
-    lightboxImg.setAttribute('src', fullSrc);
-    lightboxImg.setAttribute('alt', alt);
-    setLightboxCaption(target);
-    setLightboxExif(target);
+    setLightboxContent(galleryImages[currentIndex]);
   }
 
   const getImageSrcKey = img => {
@@ -1457,28 +936,27 @@ if (hasLightboxTargets) {
   document.addEventListener(
     'click',
     event => {
-      if (event.target.closest('.exif-info-button, .exif-info-overlay')) return;
       if (event.target.closest('.lightbox')) return;
-    const imgTarget =
-      event.target.closest('.grid img, .exif-matches-grid img') ||
-      (event.target.closest('.gallery-media')
-        ? event.target.closest('.gallery-media').querySelector('img')
-        : null);
-    if (!imgTarget) return;
-    if (!imgTarget.closest('.grid') && !imgTarget.closest('.exif-matches-grid')) return;
-    const images = getLightboxImages();
-    let index = images.indexOf(imgTarget);
-    if (index === -1) {
-      const targetKey = getImageSrcKey(imgTarget);
-      if (targetKey) {
-        index = images.findIndex(img => getImageSrcKey(img) === targetKey);
+      const imgTarget =
+        event.target.closest('.grid img, .exif-matches-grid img') ||
+        (event.target.closest('.gallery-media')
+          ? event.target.closest('.gallery-media').querySelector('img')
+          : null);
+      if (!imgTarget) return;
+      if (!imgTarget.closest('.grid') && !imgTarget.closest('.exif-matches-grid')) return;
+      const images = getLightboxImages();
+      let index = images.indexOf(imgTarget);
+      if (index === -1) {
+        const targetKey = getImageSrcKey(imgTarget);
+        if (targetKey) {
+          index = images.findIndex(img => getImageSrcKey(img) === targetKey);
+        }
       }
-    }
-    if (index === -1) {
-      openLightbox(0, [imgTarget]);
-      return;
-    }
-    openLightbox(index, images);
+      if (index === -1) {
+        openLightbox(0, [imgTarget]);
+        return;
+      }
+      openLightbox(index, images);
     },
     true
   );
@@ -1486,12 +964,6 @@ if (hasLightboxTargets) {
   closeBtn.addEventListener('click', closeLightbox);
   prevBtn.addEventListener('click', () => stepLightbox(-1));
   nextBtn.addEventListener('click', () => stepLightbox(1));
-  lightboxInfoToggle.addEventListener('click', () => {
-    lightbox.classList.toggle('is-exif-open');
-  });
-  lightboxExif.addEventListener('click', () => {
-    lightbox.classList.remove('is-exif-open');
-  });
 
   let touchStartX = 0;
   let touchStartY = 0;

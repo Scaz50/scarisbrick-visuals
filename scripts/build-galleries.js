@@ -359,32 +359,34 @@ const buildGalleryImages = (tag, items) =>
 tagEntries.forEach(tag => {
   const items = imagesByTag.get(tag.key) || [];
   if (items.length === 0) return;
+  const dedupedCount = dedupeByFilename(items).length;
   const galleryHtml = galleryTemplate
     .replace(/{{GA_ID}}/g, GA_ID)
     .replace(/{{NAV_ITEMS}}/g, navItemsHtml)
     .replace(/{{GALLERY_TITLE}}/g, escapeHtml(tag.label))
     .replace(/{{GALLERY_HEADING}}/g, escapeHtml(`${tag.label} Gallery`))
+    .replace(/{{GALLERY_COUNT}}/g, String(dedupedCount))
     .replace(/{{GALLERY_IMAGES}}/g, buildGalleryImages(tag, items));
   fs.writeFileSync(path.join(root, `${tag.slug}-gallery.html`), galleryHtml, 'utf8');
 });
 
 const buildPortfolioCards = () =>
   tagEntries
-    .map(tag => {
+    .map((tag, index) => {
       const items = dedupeByFilename(imagesByTag.get(tag.key) || []);
       if (items.length === 0) return '';
       const cover = tag.cover && srcExists(tag.cover) ? tag.cover : items[0].src;
       const dataImages = items.map(item => item.src).join('|');
       const description = tag.description || `A selection from the ${tag.label} gallery.`;
+      const recordNumber = String(index + 1).padStart(2, '0');
       return [
-        '            <article class="album-card">',
-        `                <a class="album-link" href="${tag.slug}-gallery.html" data-images="${dataImages}">`,
-        `                    <img src="${cover}" alt="${escapeHtml(tag.label)} preview">`,
-        `                    <span class="album-title">${escapeHtml(tag.label)}</span>`,
+        `            <article class="field-record" style="--reveal-index: ${index};">`,
+        `                <a class="field-record__link" href="${tag.slug}-gallery.html" data-images="${dataImages}">`,
+        `                    <img src="${cover}" alt="${escapeHtml(tag.label)} preview" loading="lazy" decoding="async">`,
         '                </a>',
-        '                <div class="album-content">',
-        `                    <p>${description}</p>`,
-        '                </div>',
+        `                <span class="field-record__index">${recordNumber} / ${tagEntries.length} &middot; ${items.length} Plates</span>`,
+        `                <h3 class="field-record__title"><a href="${tag.slug}-gallery.html">${escapeHtml(tag.label)}</a></h3>`,
+        `                <p class="field-record__desc">${description}</p>`,
         '            </article>'
       ].join('\n');
     })

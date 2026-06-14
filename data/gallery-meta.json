@@ -3,6 +3,12 @@
     "title": "All Photos",
     "slug": "all-photos",
     "description": "This gallery holds the entire archive. Landscapes, wildlife, experiments, quiet moments and near misses. Nothing filtered out, nothing dressed up.\n\nSome images belong together, others don\u2019t. That\u2019s the point. This is the work as it exists, not as it\u2019s been tidied.",
+    "order": 1
+  },
+  "My Favourites": {
+    "title": "My Favourites",
+    "slug": "my-favourites",
+    "description": "A personal pick. The images that stop me scrolling past, for whatever reason that day.",
     "order": 0
   },
   "Landscapes and Cityscapes": {
@@ -16,7 +22,7 @@
     "title": "Night & Sky",
     "slug": "night-sky",
     "description": "These photographs are built on planning more than luck. Moon phases, angles, weather windows and a lot of standing around in the dark hoping the clouds take the night off. Most are captured within short drives from home, chasing rare alignments rather than perfect conditions, and accepting that the best moments usually last about thirty seconds.",
-    "cover": "images/Holiday%20snaps%20%2875%20of%20167%29.jpg",
+    "cover": "images/Leeds%20city%20sunrise%20NYE-2.jpg",
     "order": 2
   },
   "Wildlife": {
@@ -70,7 +76,7 @@
   "Pets": {
     "title": "Pets",
     "description": "Not just Dexter. Friends&#8217; dogs, borrowed companions and the occasional animal that definitely didn&#8217;t agree to be photographed. These are small, chaotic moments rather than formal portraits, taken when everyone forgets the camera is there and behaves like themselves.",
-    "cover": "images/Day2%20%2818%20of%2039%29.jpg",
+    "cover": "images/Dexter%20%281%20of%201%29.jpg",
     "order": 11
   },
   "Silhouettes": {
@@ -84,6 +90,12 @@
     "description": "This is the slowest photography I do. Forest floors, damp mornings and kneeling in mud for things most people step over without noticing. The reward is in the details. Fragile structures, brief colours and a world that only seems to exist if you&#8217;re prepared to look for it properly.",
     "cover": "images/Bunch%20of%20fungi%20%281%20of%201%29-3.jpg",
     "order": 13
+  },
+  "Paris": {
+    "title": "Paris",
+    "slug": "paris",
+    "description": "A short trip, and the kind of city that&#8217;s been photographed into cliché long before you arrive. Most of this is the usual fight against crowds, scaffolding and tour groups who&#8217;ve found the same angle, with the odd quiet moment when the light does something the postcards didn&#8217;t promise. Less about discovering Paris, more about waiting for it to stop performing.",
+    "order": 14
   },
   "Waterfalls": {
     "title": "Waterfalls",

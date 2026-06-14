@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Photos Gallery - Photography Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>All Photos — Scarisbrick Visuals</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WDYT5EG89R"></script>
@@ -16,17 +19,26 @@
       gtag('config', 'G-WDYT5EG89R');
     </script>
 </head>
-<body class="show-caption-editor">
+<body class="gallery-page">
     <header class="page-header">
-        <nav>
-
-            <a href="index.html">Home</a>
+        <a href="index.html" class="wordmark">
+            <span>Scarisbrick</span>
+            <span>Visual<span class="wordmark-accent">s</span></span>
+        </a>
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="site-index">
 
             <div class="nav-item has-dropdown">
 
-            <a href="index.html#portfolio">Portfolio</a>
+            <a href="index.html#index"><span class="idx">01</span> <span class="nav-label">Index</span></a>
 
             <div class="dropdown">
+
+            <a href="my-favourites-gallery.html">My Favourites</a>
 
             <a href="all-photos-gallery.html">All Photos</a>
 
@@ -56,21 +68,30 @@
 
             <a href="funghi-gallery.html">Funghi</a>
 
+            <a href="paris-gallery.html">Paris</a>
+
             <a href="waterfalls-gallery.html">Waterfalls</a>
 
             </div>
 
             </div>
 
-            <a href="index.html#about">About Me</a>
+            <a href="index.html#about"><span class="idx">02</span> <span class="nav-label">About</span></a>
 
+            <a href="contact.html"><span class="idx">03</span> <span class="nav-label">Contact</span></a>
 
         </nav>
     </header>
     <main>
         <section class="gallery">
-            <h2>All Photos Gallery</h2>
-            <div class="grid">
+            <div class="section-head">
+                <div class="section-head-meta">
+                    <span class="section-index">Plate Series</span>
+                    <span class="gallery-count">174 Plates</span>
+                </div>
+                <h2>All Photos Gallery</h2>
+            </div>
+            <div class="grid grid--masonry">
             <img src="images/18%20Pods%20at%20sunrise.jpg" alt="All Photos 1" loading="lazy" decoding="async" fetchpriority="high" width="5334" height="2999">
             <img src="images/1early%20morning%20valley.jpg" alt="All Photos 2" loading="lazy" decoding="async" fetchpriority="high" width="5334" height="2999">
             <img src="images/2nd%20batch-6.jpg" alt="All Photos 3" loading="lazy" decoding="async" fetchpriority="high" width="2280" height="1486">
@@ -173,86 +194,96 @@
             <img src="images/macro%20funghi%20final%20(1%20of%201).jpg" alt="All Photos 100" loading="lazy" decoding="async" width="3264" height="4900">
             <img src="images/Mam%20Tor-2.jpg" alt="All Photos 101" loading="lazy" decoding="async" width="3358" height="2239">
             <img src="images/Mia%20and%20Lily%20sunset%20(1%20of%201).jpg" alt="All Photos 102" loading="lazy" decoding="async" width="3262" height="4903">
-            <img src="images/more%20bees-2.jpg" alt="All Photos 103" loading="lazy" decoding="async" width="2044" height="2044">
-            <img src="images/more%20bees-5.jpg" alt="All Photos 104" loading="lazy" decoding="async" width="2927" height="1646">
-            <img src="images/Mushrooms%20(3%20of%2010).jpg" alt="All Photos 105" loading="lazy" decoding="async" width="4460" height="2960">
-            <img src="images/Naxos%20Copy.jpg" alt="All Photos 106" loading="lazy" decoding="async" width="3070" height="2164">
-            <img src="images/Naxos%20Evening%202-2.jpg" alt="All Photos 107" loading="lazy" decoding="async" width="3265" height="4898">
-            <img src="images/Niagara%20(2%20of%202).jpg" alt="All Photos 108" loading="lazy" decoding="async" width="5333" height="3000">
-            <img src="images/Otis%20(7%20of%207).jpg" alt="All Photos 109" loading="lazy" decoding="async" width="3865" height="3865">
-            <img src="images/Otis%20approach%20(1%20of%201).jpg" alt="All Photos 110" loading="lazy" decoding="async" width="3262" height="4903">
-            <img src="images/Pets%20(15%20of%2028).jpg" alt="All Photos 111" loading="lazy" decoding="async" width="4903" height="3262">
-            <img src="images/Pets%20(6%20of%2028).jpg" alt="All Photos 112" loading="lazy" decoding="async" width="3262" height="4903">
-            <img src="images/Porto%20(104%20of%20116).jpg" alt="All Photos 113" loading="lazy" decoding="async" width="4068" height="2707">
-            <img src="images/Revisited-31.jpg" alt="All Photos 114" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/Sandsend%20Beach.jpg" alt="All Photos 115" loading="lazy" decoding="async" width="5333" height="3000">
-            <img src="images/Scarborough%20(18%20of%2038).jpg" alt="All Photos 116" loading="lazy" decoding="async" width="4903" height="3262">
-            <img src="images/Scarborough%20(26%20of%2038).jpg" alt="All Photos 117" loading="lazy" decoding="async" width="4624" height="2601">
-            <img src="images/Scarborough%20(34%20of%2038).jpg" alt="All Photos 118" loading="lazy" decoding="async" width="4245" height="2824">
-            <img src="images/Scarborough%20(38%20of%2038).jpg" alt="All Photos 119" loading="lazy" decoding="async" width="4903" height="3263">
-            <img src="images/Scarborough%20(46%20of%20116).jpg" alt="All Photos 120" loading="lazy" decoding="async" width="4480" height="2981">
-            <img src="images/Sharp%20diagonal%20shadows.jpg" alt="All Photos 121" loading="lazy" decoding="async" width="5080" height="2857">
-            <img src="images/Southerness-5.jpg" alt="All Photos 122" loading="lazy" decoding="async" width="8256" height="5504">
-            <img src="images/Southerness-6.jpg" alt="All Photos 123" loading="lazy" decoding="async" width="8256" height="5504">
-            <img src="images/st%20aidans.jpg" alt="All Photos 124" loading="lazy" decoding="async" width="4899" height="3266">
-            <img src="images/Sunrise%20Beach-10.jpg" alt="All Photos 125" loading="lazy" decoding="async" width="4899" height="3266">
-            <img src="images/Sunrise%20Beach-11.jpg" alt="All Photos 126" loading="lazy" decoding="async" width="4899" height="3266">
-            <img src="images/Sunrise%20Beach-16.jpg" alt="All Photos 127" loading="lazy" decoding="async" width="2691" height="1794">
-            <img src="images/Sunrise%20Beach.jpg" alt="All Photos 128" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/Sunrise%20Stag.jpg" alt="All Photos 129" loading="lazy" decoding="async" width="2312" height="2312">
-            <img src="images/Taco-5.jpg" alt="All Photos 130" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/Taco-6.jpg" alt="All Photos 131" loading="lazy" decoding="async" width="4920" height="3280">
-            <img src="images/Taco-9.jpg" alt="All Photos 132" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/Taco.jpg" alt="All Photos 133" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/Tarifa%20last%20night-12.jpg" alt="All Photos 134" loading="lazy" decoding="async" width="4896" height="3264">
-            <img src="images/Tarifa%20last%20night-13.jpg" alt="All Photos 135" loading="lazy" decoding="async" width="2292" height="2292">
-            <img src="images/Tarifa%20last%20night-17.jpg" alt="All Photos 136" loading="lazy" decoding="async" width="1875" height="1875">
-            <img src="images/Tarifa%20last%20night-20.jpg" alt="All Photos 137" loading="lazy" decoding="async" width="2037" height="2037">
-            <img src="images/Tarifa%20last%20night-21.jpg" alt="All Photos 138" loading="lazy" decoding="async" width="2660" height="2660">
-            <img src="images/Toronto%20Sunrise%20Cityscape%20(1%20of%201).jpg" alt="All Photos 139" loading="lazy" decoding="async" width="5333" height="2999">
-            <img src="images/Treagh%20bheag%20rainbow.jpg" alt="All Photos 140" loading="lazy" decoding="async" width="4000" height="4000">
-            <img src="images/trees%20for%20FB%20(1%20of%201).jpg" alt="All Photos 141" loading="lazy" decoding="async" width="2242" height="3370">
-            <img src="images/Waterfall.jpg" alt="All Photos 142" loading="lazy" decoding="async" width="5333" height="3000">
-            <img src="images/Whitby%20Abbey-3.jpg" alt="All Photos 143" loading="lazy" decoding="async" width="5333" height="3000">
-            <img src="images/Whitby%20Abbey-4.jpg" alt="All Photos 144" loading="lazy" decoding="async" width="4000" height="4000">
-            <img src="images/Whitby%20Abbey-5.jpg" alt="All Photos 145" loading="lazy" decoding="async" width="5333" height="3000">
-            <img src="images/Whitby%20Abbey-6.jpg" alt="All Photos 146" loading="lazy" decoding="async" width="4898" height="3266">
-            <img src="images/Whitby%20Abbey-7.jpg" alt="All Photos 147" loading="lazy" decoding="async" width="5333" height="3000">
-            <img src="images/Whitby%20Abbey-9.jpg" alt="All Photos 148" loading="lazy" decoding="async" width="5333" height="3000">
-            <img src="images/Wilson1.jpg" alt="All Photos 149" loading="lazy" decoding="async" width="3841" height="3841">
-            <img src="images/Winnats%20Pass%20Mam%20Tor-2.jpg" alt="All Photos 150" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/Winnats%20Pass%20Mam%20Tor-7.jpg" alt="All Photos 151" loading="lazy" decoding="async" width="3745" height="4271">
-            <img src="images/Winnats%20Pass%20Mam%20Tor-9.jpg" alt="All Photos 152" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/Winnats%20Pass%20Mam%20Tor.jpg" alt="All Photos 153" loading="lazy" decoding="async" width="6124" height="2612">
-            <img src="images/Winnats%20Pass%20Mam%20Torv2-11.jpg" alt="All Photos 154" loading="lazy" decoding="async" width="4899" height="3266">
-            <img src="images/Winnats%20Pass%20Mam%20Torv2-16.jpg" alt="All Photos 155" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/Winnats%20Pass%20Mam%20Torv2-2.jpg" alt="All Photos 156" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/Winnats%20Pass%20Mam%20Torv2-5.jpg" alt="All Photos 157" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/Winnats%20Pass%20Sunrise.jpg" alt="All Photos 158" loading="lazy" decoding="async" width="5333" height="3000">
-            <img src="images/WIPs-3.jpg" alt="All Photos 159" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/WIPs-6.jpg" alt="All Photos 160" loading="lazy" decoding="async" width="4898" height="3266">
-            <img src="images/WIPs-7.jpg" alt="All Photos 161" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/WIPs-8.jpg" alt="All Photos 162" loading="lazy" decoding="async" width="4898" height="3265">
-            <img src="images/WIPs-9.jpg" alt="All Photos 163" loading="lazy" decoding="async" width="4899" height="3266">
-            <img src="images/WIPsenhanced.jpg" alt="All Photos 164" loading="lazy" decoding="async" width="6123" height="2612">
-            <img src="images/WoA-20.jpg" alt="All Photos 165" loading="lazy" decoding="async" width="4903" height="3262">
-            <img src="images/WoA-29.jpg" alt="All Photos 166" loading="lazy" decoding="async" width="3577" height="4472">
-            <img src="images/WoA-9.jpg" alt="All Photos 167" loading="lazy" decoding="async" width="4903" height="3262">
-        </div>
+            <img src="images/Moon%20downsized%20(1%20of%201).jpg" alt="All Photos 103" loading="lazy" decoding="async" width="2560" height="1707">
+            <img src="images/more%20bees-2.jpg" alt="All Photos 104" loading="lazy" decoding="async" width="2044" height="2044">
+            <img src="images/more%20bees-5.jpg" alt="All Photos 105" loading="lazy" decoding="async" width="2927" height="1646">
+            <img src="images/Mushrooms%20(3%20of%2010).jpg" alt="All Photos 106" loading="lazy" decoding="async" width="4460" height="2960">
+            <img src="images/Naxos%20Copy.jpg" alt="All Photos 107" loading="lazy" decoding="async" width="3070" height="2164">
+            <img src="images/Naxos%20Evening%202-2.jpg" alt="All Photos 108" loading="lazy" decoding="async" width="3265" height="4898">
+            <img src="images/Niagara%20(2%20of%202).jpg" alt="All Photos 109" loading="lazy" decoding="async" width="5333" height="3000">
+            <img src="images/Otis%20(7%20of%207).jpg" alt="All Photos 110" loading="lazy" decoding="async" width="3865" height="3865">
+            <img src="images/Otis%20approach%20(1%20of%201).jpg" alt="All Photos 111" loading="lazy" decoding="async" width="3262" height="4903">
+            <img src="images/Paris%20downsized%20(1%20of%206).jpg" alt="All Photos 112" loading="lazy" decoding="async" width="2560" height="1707">
+            <img src="images/Paris%20downsized%20(2%20of%206).jpg" alt="All Photos 113" loading="lazy" decoding="async" width="2560" height="1707">
+            <img src="images/Paris%20downsized%20(3%20of%206).jpg" alt="All Photos 114" loading="lazy" decoding="async" width="1707" height="2560">
+            <img src="images/Paris%20downsized%20(4%20of%206).jpg" alt="All Photos 115" loading="lazy" decoding="async" width="2560" height="481">
+            <img src="images/Paris%20downsized%20(5%20of%206).jpg" alt="All Photos 116" loading="lazy" decoding="async" width="2065" height="2560">
+            <img src="images/Paris%20downsized%20(6%20of%206).jpg" alt="All Photos 117" loading="lazy" decoding="async" width="2560" height="1705">
+            <img src="images/Pets%20(15%20of%2028).jpg" alt="All Photos 118" loading="lazy" decoding="async" width="4903" height="3262">
+            <img src="images/Pets%20(6%20of%2028).jpg" alt="All Photos 119" loading="lazy" decoding="async" width="3262" height="4903">
+            <img src="images/Porto%20(104%20of%20116).jpg" alt="All Photos 120" loading="lazy" decoding="async" width="4068" height="2707">
+            <img src="images/Revisited-31.jpg" alt="All Photos 121" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/Sandsend%20Beach.jpg" alt="All Photos 122" loading="lazy" decoding="async" width="5333" height="3000">
+            <img src="images/Scarborough%20(18%20of%2038).jpg" alt="All Photos 123" loading="lazy" decoding="async" width="4903" height="3262">
+            <img src="images/Scarborough%20(26%20of%2038).jpg" alt="All Photos 124" loading="lazy" decoding="async" width="4624" height="2601">
+            <img src="images/Scarborough%20(34%20of%2038).jpg" alt="All Photos 125" loading="lazy" decoding="async" width="4245" height="2824">
+            <img src="images/Scarborough%20(38%20of%2038).jpg" alt="All Photos 126" loading="lazy" decoding="async" width="4903" height="3263">
+            <img src="images/Scarborough%20(46%20of%20116).jpg" alt="All Photos 127" loading="lazy" decoding="async" width="4480" height="2981">
+            <img src="images/Sharp%20diagonal%20shadows.jpg" alt="All Photos 128" loading="lazy" decoding="async" width="5080" height="2857">
+            <img src="images/Southerness-5.jpg" alt="All Photos 129" loading="lazy" decoding="async" width="8256" height="5504">
+            <img src="images/Southerness-6.jpg" alt="All Photos 130" loading="lazy" decoding="async" width="8256" height="5504">
+            <img src="images/st%20aidans.jpg" alt="All Photos 131" loading="lazy" decoding="async" width="4899" height="3266">
+            <img src="images/Sunrise%20Beach-10.jpg" alt="All Photos 132" loading="lazy" decoding="async" width="4899" height="3266">
+            <img src="images/Sunrise%20Beach-11.jpg" alt="All Photos 133" loading="lazy" decoding="async" width="4899" height="3266">
+            <img src="images/Sunrise%20Beach-16.jpg" alt="All Photos 134" loading="lazy" decoding="async" width="2691" height="1794">
+            <img src="images/Sunrise%20Beach.jpg" alt="All Photos 135" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/Sunrise%20Stag.jpg" alt="All Photos 136" loading="lazy" decoding="async" width="2312" height="2312">
+            <img src="images/Taco-5.jpg" alt="All Photos 137" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/Taco-6.jpg" alt="All Photos 138" loading="lazy" decoding="async" width="4920" height="3280">
+            <img src="images/Taco-9.jpg" alt="All Photos 139" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/Taco.jpg" alt="All Photos 140" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/Tarifa%20last%20night-12.jpg" alt="All Photos 141" loading="lazy" decoding="async" width="4896" height="3264">
+            <img src="images/Tarifa%20last%20night-13.jpg" alt="All Photos 142" loading="lazy" decoding="async" width="2292" height="2292">
+            <img src="images/Tarifa%20last%20night-17.jpg" alt="All Photos 143" loading="lazy" decoding="async" width="1875" height="1875">
+            <img src="images/Tarifa%20last%20night-20.jpg" alt="All Photos 144" loading="lazy" decoding="async" width="2037" height="2037">
+            <img src="images/Tarifa%20last%20night-21.jpg" alt="All Photos 145" loading="lazy" decoding="async" width="2660" height="2660">
+            <img src="images/Toronto%20Sunrise%20Cityscape%20(1%20of%201).jpg" alt="All Photos 146" loading="lazy" decoding="async" width="5333" height="2999">
+            <img src="images/Treagh%20bheag%20rainbow.jpg" alt="All Photos 147" loading="lazy" decoding="async" width="4000" height="4000">
+            <img src="images/trees%20for%20FB%20(1%20of%201).jpg" alt="All Photos 148" loading="lazy" decoding="async" width="2242" height="3370">
+            <img src="images/Waterfall.jpg" alt="All Photos 149" loading="lazy" decoding="async" width="5333" height="3000">
+            <img src="images/Whitby%20Abbey-3.jpg" alt="All Photos 150" loading="lazy" decoding="async" width="5333" height="3000">
+            <img src="images/Whitby%20Abbey-4.jpg" alt="All Photos 151" loading="lazy" decoding="async" width="4000" height="4000">
+            <img src="images/Whitby%20Abbey-5.jpg" alt="All Photos 152" loading="lazy" decoding="async" width="5333" height="3000">
+            <img src="images/Whitby%20Abbey-6.jpg" alt="All Photos 153" loading="lazy" decoding="async" width="4898" height="3266">
+            <img src="images/Whitby%20Abbey-7.jpg" alt="All Photos 154" loading="lazy" decoding="async" width="5333" height="3000">
+            <img src="images/Whitby%20Abbey-9.jpg" alt="All Photos 155" loading="lazy" decoding="async" width="5333" height="3000">
+            <img src="images/Wilson1.jpg" alt="All Photos 156" loading="lazy" decoding="async" width="3841" height="3841">
+            <img src="images/Winnats%20Pass%20Mam%20Tor-2.jpg" alt="All Photos 157" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/Winnats%20Pass%20Mam%20Tor-7.jpg" alt="All Photos 158" loading="lazy" decoding="async" width="3745" height="4271">
+            <img src="images/Winnats%20Pass%20Mam%20Tor-9.jpg" alt="All Photos 159" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/Winnats%20Pass%20Mam%20Tor.jpg" alt="All Photos 160" loading="lazy" decoding="async" width="6124" height="2612">
+            <img src="images/Winnats%20Pass%20Mam%20Torv2-11.jpg" alt="All Photos 161" loading="lazy" decoding="async" width="4899" height="3266">
+            <img src="images/Winnats%20Pass%20Mam%20Torv2-16.jpg" alt="All Photos 162" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/Winnats%20Pass%20Mam%20Torv2-2.jpg" alt="All Photos 163" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/Winnats%20Pass%20Mam%20Torv2-5.jpg" alt="All Photos 164" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/Winnats%20Pass%20Sunrise.jpg" alt="All Photos 165" loading="lazy" decoding="async" width="5333" height="3000">
+            <img src="images/WIPs-3.jpg" alt="All Photos 166" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/WIPs-6.jpg" alt="All Photos 167" loading="lazy" decoding="async" width="4898" height="3266">
+            <img src="images/WIPs-7.jpg" alt="All Photos 168" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/WIPs-8.jpg" alt="All Photos 169" loading="lazy" decoding="async" width="4898" height="3265">
+            <img src="images/WIPs-9.jpg" alt="All Photos 170" loading="lazy" decoding="async" width="4899" height="3266">
+            <img src="images/WIPsenhanced.jpg" alt="All Photos 171" loading="lazy" decoding="async" width="6123" height="2612">
+            <img src="images/WoA-20.jpg" alt="All Photos 172" loading="lazy" decoding="async" width="4903" height="3262">
+            <img src="images/WoA-29.jpg" alt="All Photos 173" loading="lazy" decoding="async" width="3577" height="4472">
+            <img src="images/WoA-9.jpg" alt="All Photos 174" loading="lazy" decoding="async" width="4903" height="3262">
+            </div>
         </section>
     </main>
-    <footer>
-        <p>&copy; 2026 Chris Scarisbrick. All rights reserved.</p>
-        <div class="social-links">
-        <a href="https://www.facebook.com/chris.scarisbrick/" target="_blank" rel="noopener" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8.5h2.5V6H14c-2 0-3.5 1.6-3.5 3.6V11H8v2.8h2.5V20h3v-6.2h2.5l.4-2.8H13.5V9.1c0-.4.3-.6.5-.6z"></path></svg>
-            <span>Facebook</span>
-        </a>
-        <a href="https://www.instagram.com/chris_landscape_photos" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2.5A1.5 1.5 0 0 0 5.5 7v10A1.5 1.5 0 0 0 7 18.5h10a1.5 1.5 0 0 0 1.5-1.5V7A1.5 1.5 0 0 0 17 5.5H7zm5 3a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4.2-.9a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"></path></svg>
-            <span>Instagram</span>
-        </a>
-    </div>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-mark">Scarisbrick Visual<span class="wordmark-accent">s</span></div>
+            <p class="footer-meta">&copy; 2026 Chris Scarisbrick. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/chris.scarisbrick/" target="_blank" rel="noopener" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8.5h2.5V6H14c-2 0-3.5 1.6-3.5 3.6V11H8v2.8h2.5V20h3v-6.2h2.5l.4-2.8H13.5V9.1c0-.4.3-.6.5-.6z"></path></svg>
+                    <span>Facebook</span>
+                </a>
+                <a href="https://www.instagram.com/chris_landscape_photos" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2.5A1.5 1.5 0 0 0 5.5 7v10A1.5 1.5 0 0 0 7 18.5h10a1.5 1.5 0 0 0 1.5-1.5V7A1.5 1.5 0 0 0 17 5.5H7zm5 3a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4.2-.9a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"></path></svg>
+                    <span>Instagram</span>
+                </a>
+            </div>
+        </div>
     </footer>
     <script src="script.js"></script>
 </body>
