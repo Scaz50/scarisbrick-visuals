@@ -855,14 +855,20 @@ if (hasLightboxTargets) {
     <button class="lightbox-info" type="button" aria-label="Photo details"
       aria-controls="lightbox-photo-details" aria-expanded="false" hidden>ⓘ</button>
     <button class="lightbox-prev" aria-label="Previous">&lt;</button>
-    <img src="" alt="Gallery image" />
+    <div class="lightbox-swipe">
+      <div class="lightbox-track">
+        <img class="lightbox-photo-current" alt="Gallery image" draggable="false" />
+      </div>
+    </div>
     <div class="lightbox-counter"><span class="current"></span> / <span class="total"></span></div>
     <div id="lightbox-photo-details" class="lightbox-caption" aria-live="polite"></div>
     <button class="lightbox-next" aria-label="Next">&gt;</button>
   `;
   document.body.appendChild(lightbox);
 
-  const lightboxImg = lightbox.querySelector('img');
+  const swipeSurface = lightbox.querySelector('.lightbox-swipe');
+  const track = lightbox.querySelector('.lightbox-track');
+  let lightboxImg = track.querySelector('img');
   const lightboxCaption = lightbox.querySelector('.lightbox-caption');
   const lightboxCurrent = lightbox.querySelector('.lightbox-counter .current');
   const lightboxTotal = lightbox.querySelector('.lightbox-counter .total');
@@ -907,7 +913,7 @@ if (hasLightboxTargets) {
   const setLightboxContent = target => {
     const fullSrc = target.getAttribute('data-full') || target.getAttribute('src');
     const alt = target.getAttribute('alt') || 'Gallery image';
-    lightboxImg.setAttribute('src', fullSrc);
+    if (lightboxImg.getAttribute('src') !== fullSrc) lightboxImg.setAttribute('src', fullSrc);
     lightboxImg.setAttribute('alt', alt);
 
     const captionText = getCaptionForImage(target);
@@ -938,6 +944,7 @@ if (hasLightboxTargets) {
       document.documentElement.classList.add('phone-lightbox-open');
       lightbox.setAttribute('aria-modal', 'true');
       closeBtn.focus({ preventScroll: true });
+      prepareNeighbours();
     }
   }
 
@@ -953,13 +960,25 @@ if (hasLightboxTargets) {
     lightbox.setAttribute('aria-hidden', 'true');
     setDetailsOpen(false);
     resetTouch();
+    cancelSwipe();
+    for (const slide of [previousPhoto, nextPhoto]) slide?.removeAttribute('src');
     previousFocus = null;
   }
 
   function stepLightbox(delta) {
     if (galleryImages.length === 0) return;
-    currentIndex = (currentIndex + delta + galleryImages.length) % galleryImages.length;
+    cancelSwipe();
+    updateLightboxIndex(delta);
+  }
+
+  function wrapIndex(index) {
+    return (index + galleryImages.length) % galleryImages.length;
+  }
+
+  function updateLightboxIndex(delta) {
+    currentIndex = wrapIndex(currentIndex + delta);
     setLightboxContent(galleryImages[currentIndex]);
+    if (phoneViewer.matches) prepareNeighbours();
   }
 
   const getImageSrcKey = img => {
@@ -1002,65 +1021,210 @@ if (hasLightboxTargets) {
   prevBtn.addEventListener('click', () => stepLightbox(-1));
   nextBtn.addEventListener('click', () => stepLightbox(1));
 
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let touchCurrentX = 0;
-  let touchCurrentY = 0;
-  let touchActive = false;
+  let previousPhoto;
+  let nextPhoto;
+  let swipe = null;
+  let dragOffset = 0;
+  let settlingWidth = 0;
+  let swipeGeneration = 0;
+  let slideAnimation;
+  let dragFrame = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const photoReady = new WeakMap();
+
+  function positionPhoto(slide, position) {
+    slide.className = 'lightbox-photo-' + position;
+    if (position === 'current') slide.removeAttribute('aria-hidden');
+    else {
+      slide.alt = '';
+      slide.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function preloadPhoto(slide, index) {
+    const src = getImageSrcKey(galleryImages[wrapIndex(index)]);
+    if (slide.getAttribute('src') === src) return;
+    slide.src = src;
+    // Decode before bringing an adjacent full-resolution photograph into view.
+    const state = { ready: false };
+    state.decoded = slide.decode().then(() => (state.ready = true), () => false);
+    photoReady.set(slide, state);
+  }
+
+  function isSlideReady(slide) {
+    return photoReady.get(slide)?.ready ?? Boolean(slide?.complete && slide.naturalWidth);
+  }
+
+  function prepareNeighbours() {
+    if (galleryImages.length < 2) return;
+    if (!previousPhoto) {
+      previousPhoto = new Image();
+      nextPhoto = new Image();
+      positionPhoto(previousPhoto, 'previous');
+      positionPhoto(nextPhoto, 'next');
+      track.append(previousPhoto, nextPhoto);
+    }
+    preloadPhoto(previousPhoto, currentIndex - 1);
+    preloadPhoto(nextPhoto, currentIndex + 1);
+  }
+
+  const translate = offset => `translate3d(${offset}px, 0, 0)`;
+
+  function cancelSwipe() {
+    swipeGeneration++;
+    slideAnimation?.cancel();
+    slideAnimation = null;
+    cancelAnimationFrame(dragFrame);
+    dragFrame = 0;
+    track.style.transform = '';
+    dragOffset = 0;
+    swipe = null;
+    settlingWidth = 0;
+  }
+
+  function settleSwipe(direction, width) {
+    swipe = null;
+    settlingWidth = width;
+    cancelAnimationFrame(dragFrame);
+    dragFrame = 0;
+    if (!reducedMotion.matches) track.style.transform = translate(dragOffset);
+    const generation = ++swipeGeneration;
+    const incoming = direction < 0 ? previousPhoto : nextPhoto;
+
+    function finish(delta) {
+      if (generation !== swipeGeneration) return;
+      if (delta) {
+        const outgoing = lightboxImg;
+        lightboxImg = incoming;
+        if (delta > 0) {
+          nextPhoto = previousPhoto;
+          previousPhoto = outgoing;
+        } else {
+          previousPhoto = nextPhoto;
+          nextPhoto = outgoing;
+        }
+        positionPhoto(previousPhoto, 'previous');
+        positionPhoto(nextPhoto, 'next');
+        positionPhoto(lightboxImg, 'current');
+        updateLightboxIndex(delta);
+      }
+      cancelSwipe();
+    }
+
+    function animate(delta) {
+      if (generation !== swipeGeneration) return;
+      if (reducedMotion.matches || !track.animate || (!delta && !dragOffset)) {
+        finish(delta);
+        return;
+      }
+      slideAnimation = track.animate(
+        [{ transform: translate(dragOffset) }, { transform: translate(-delta * width) }],
+        { duration: delta ? 220 : 160, easing: 'cubic-bezier(.22,.72,.28,1)', fill: 'forwards' }
+      );
+      slideAnimation.finished.then(() => finish(delta), () => {});
+    }
+
+    if (!direction || isSlideReady(incoming)) {
+      animate(direction);
+    } else {
+      // Leave the current photo in view rather than sliding to an empty frame.
+      let timeout;
+      Promise.race([photoReady.get(incoming)?.decoded, new Promise(resolve => {
+        timeout = setTimeout(() => resolve(false), 500);
+      })]).then(ready => {
+        clearTimeout(timeout);
+        animate(ready ? direction : 0);
+      });
+    }
+  }
+
+  function onPhoneTouchStart(event) {
+    if (!phoneViewer.matches || !lightbox.classList.contains('is-open') ||
+        settlingWidth || galleryImages.length < 2) return;
+    if (event.touches.length !== 1 || window.visualViewport?.scale > 1.01) {
+      cancelSwipe();
+      return;
+    }
+    const touch = event.touches[0];
+    swipe = {
+      id: touch.identifier, x: touch.clientX, y: touch.clientY,
+      width: swipeSurface.clientWidth, axis: null, started: event.timeStamp
+    };
+  }
+
+  function onPhoneTouchMove(event) {
+    if (!swipe) return;
+    if (event.touches.length !== 1 || window.visualViewport?.scale > 1.01) {
+      cancelSwipe();
+      return;
+    }
+    const touch = event.touches[0];
+    const dx = touch.clientX - swipe.x;
+    const dy = touch.clientY - swipe.y;
+    if (!swipe.axis && Math.max(Math.abs(dx), Math.abs(dy)) >= 8) {
+      swipe.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    }
+    if (swipe.axis !== 'x' || reducedMotion.matches) return;
+    const neighbour = dx < 0 ? nextPhoto : previousPhoto;
+    const limit = isSlideReady(neighbour) ? swipe.width : 28;
+    dragOffset = Math.max(-limit, Math.min(limit, dx));
+    if (!dragFrame) {
+      dragFrame = requestAnimationFrame(() => {
+        dragFrame = 0;
+        track.style.transform = translate(dragOffset);
+      });
+    }
+  }
+
+  function onPhoneTouchEnd(event) {
+    if (!swipe) return;
+    const touch = Array.from(event.changedTouches).find(point => point.identifier === swipe.id);
+    if (!touch) return;
+    const dx = touch.clientX - swipe.x;
+    const dy = touch.clientY - swipe.y;
+    const distance = Math.abs(dx);
+    const fast = distance >= 25 && distance / Math.max(1, event.timeStamp - swipe.started) > 0.45;
+    const horizontal = swipe.axis === 'x' || (swipe.axis === null && distance > Math.abs(dy));
+    const advance = horizontal && (distance >= Math.min(68, swipe.width * 0.17) || fast);
+    settleSwipe(advance ? (dx < 0 ? 1 : -1) : 0, swipe.width);
+  }
+
+  function onPhoneTouchCancel() {
+    if (swipe) settleSwipe(0, swipe.width);
+  }
+
+  // Preserve the existing interactions on large touch-enabled screens.
+  let desktopTouch = null;
 
   function resetTouch() {
-    touchActive = false;
+    desktopTouch = null;
     lightboxImg.style.transition = '';
     lightboxImg.style.transform = '';
   }
 
-  function onTouchStart(event) {
-    if (!lightbox.classList.contains('is-open') || event.touches.length !== 1 ||
-        (phoneViewer.matches && window.visualViewport?.scale > 1.01)) {
-      resetTouch();
-      return;
-    }
-    const touch = event.touches[0];
-    touchStartX = touch.clientX;
-    touchStartY = touch.clientY;
-    touchCurrentX = touchStartX;
-    touchCurrentY = touchStartY;
-    touchActive = true;
+  function onDesktopTouchStart(event) {
+    if (phoneViewer.matches || event.target !== lightboxImg) return;
+    resetTouch();
+    if (event.touches.length !== 1) return;
+    desktopTouch = event.touches[0];
     lightboxImg.style.transition = 'none';
   }
 
-  function onTouchMove(event) {
-    if (!touchActive || !lightbox.classList.contains('is-open')) return;
-    if (event.touches.length !== 1) {
-      resetTouch();
-      return;
-    }
-    const touch = event.touches[0];
-    touchCurrentX = touch.clientX;
-    touchCurrentY = touch.clientY;
-    const deltaX = touchCurrentX - touchStartX;
-    const deltaY = touchCurrentY - touchStartY;
-    if (Math.abs(deltaX) > Math.abs(deltaY)) {
-      lightboxImg.style.transform = `translateX(${deltaX}px)`;
-    }
+  function onDesktopTouchMove(event) {
+    if (!desktopTouch) return;
+    if (event.touches.length !== 1) return resetTouch();
+    const dx = event.touches[0].clientX - desktopTouch.clientX;
+    const dy = event.touches[0].clientY - desktopTouch.clientY;
+    if (Math.abs(dx) > Math.abs(dy)) lightboxImg.style.transform = `translateX(${dx}px)`;
   }
 
-  function onTouchEnd(event) {
-    if (!touchActive || !lightbox.classList.contains('is-open')) return;
-    const touch = event.changedTouches[0];
-    const deltaX = touch.clientX - touchStartX;
-    const deltaY = touch.clientY - touchStartY;
+  function onDesktopTouchEnd(event) {
+    if (!desktopTouch) return;
+    const dx = event.changedTouches[0].clientX - desktopTouch.clientX;
+    const dy = event.changedTouches[0].clientY - desktopTouch.clientY;
     resetTouch();
-
-    if (Math.abs(deltaX) > 50 && Math.abs(deltaY) < 40) {
-      if (deltaX > 0) {
-        stepLightbox(-1);
-      } else {
-        stepLightbox(1);
-      }
-    } else if (!phoneViewer.matches && Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8) {
-      stepLightbox(1);
-    }
+    if (Math.abs(dx) > 50 && Math.abs(dy) < 40) stepLightbox(dx > 0 ? -1 : 1);
+    else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) stepLightbox(1);
   }
 
   lightbox.addEventListener('click', event => {
@@ -1086,8 +1250,30 @@ if (hasLightboxTargets) {
     if (event.key === 'ArrowRight') stepLightbox(1);
   });
 
-  lightboxImg.addEventListener('touchstart', onTouchStart, { passive: true });
-  lightboxImg.addEventListener('touchmove', onTouchMove, { passive: true });
-  lightboxImg.addEventListener('touchend', onTouchEnd);
-  lightboxImg.addEventListener('touchcancel', resetTouch);
+  swipeSurface.addEventListener('touchstart', onPhoneTouchStart, { passive: true });
+  swipeSurface.addEventListener('touchmove', onPhoneTouchMove, { passive: true });
+  swipeSurface.addEventListener('touchend', onPhoneTouchEnd, { passive: true });
+  swipeSurface.addEventListener('touchcancel', onPhoneTouchCancel);
+  swipeSurface.addEventListener('touchstart', onDesktopTouchStart, { passive: true });
+  swipeSurface.addEventListener('touchmove', onDesktopTouchMove, { passive: true });
+  swipeSurface.addEventListener('touchend', onDesktopTouchEnd, { passive: true });
+  swipeSurface.addEventListener('touchcancel', resetTouch);
+  phoneViewer.addEventListener('change', () => {
+    cancelSwipe();
+    resetTouch();
+    const mobileOpen = phoneViewer.matches && lightbox.classList.contains('is-open');
+    document.documentElement.classList.toggle('phone-lightbox-open', mobileOpen);
+    if (mobileOpen) {
+      lightbox.setAttribute('aria-modal', 'true');
+      prepareNeighbours();
+    } else {
+      lightbox.removeAttribute('aria-modal');
+    }
+  });
+  window.addEventListener('resize', () => {
+    // A URL bar changing the available height doesn't interrupt a swipe.
+    const activeWidth = swipe?.width || settlingWidth;
+    if (activeWidth && activeWidth !== swipeSurface.clientWidth) cancelSwipe();
+  });
+
 }

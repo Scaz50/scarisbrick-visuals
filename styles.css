@@ -1289,6 +1289,16 @@ body.lightbox-open header.page-header {
   visibility: visible;
 }
 
+.lightbox-swipe,
+.lightbox-track {
+  display: contents;
+}
+
+.lightbox .lightbox-photo-previous,
+.lightbox .lightbox-photo-next {
+  display: none;
+}
+
 .lightbox img {
   max-width: 92vw;
   max-height: 82vh;
@@ -1439,15 +1449,42 @@ body.lightbox-open header.page-header {
     --viewer-left: max(8px, env(safe-area-inset-left, 0px));
   }
 
-  .lightbox img {
+  .lightbox-swipe,
+  .lightbox-track {
     display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  .lightbox-swipe {
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .lightbox-track {
+    pointer-events: none;
+  }
+
+  .lightbox-track img {
+    display: block;
+    position: absolute;
+    inset: 0 auto 0 0;
     width: 100%;
     height: 100%;
     max-width: none;
     max-height: none;
     object-fit: contain;
     box-shadow: none;
-    touch-action: pan-y pinch-zoom;
+  }
+
+  .lightbox .lightbox-photo-previous {
+    display: block;
+    left: -100%;
+  }
+
+  .lightbox .lightbox-photo-next {
+    display: block;
+    left: 100%;
   }
 
   .lightbox-caption {
@@ -1474,6 +1511,10 @@ body.lightbox-open header.page-header {
     padding: 0.35rem 0.55rem;
     border-radius: 999px;
     background: rgba(10, 9, 8, 0.85);
+  }
+
+  .lightbox button {
+    touch-action: manipulation;
   }
 
   .lightbox .lightbox-info:not([hidden]),
