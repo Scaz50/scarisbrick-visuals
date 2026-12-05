@@ -847,13 +847,17 @@ const hasLightboxTargets = Boolean(document.querySelector('.grid'));
 if (hasLightboxTargets) {
   const lightbox = document.createElement('div');
   lightbox.className = 'lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-label', 'Photo viewer');
   lightbox.setAttribute('aria-hidden', 'true');
   lightbox.innerHTML = `
-    <button class="lightbox-close" aria-label="Close">×</button>
+    <button class="lightbox-close" type="button" aria-label="Close">×</button>
+    <button class="lightbox-info" type="button" aria-label="Photo details"
+      aria-controls="lightbox-photo-details" aria-expanded="false" hidden>ⓘ</button>
     <button class="lightbox-prev" aria-label="Previous">&lt;</button>
     <img src="" alt="Gallery image" />
     <div class="lightbox-counter"><span class="current"></span> / <span class="total"></span></div>
-    <div class="lightbox-caption" aria-live="polite"></div>
+    <div id="lightbox-photo-details" class="lightbox-caption" aria-live="polite"></div>
     <button class="lightbox-next" aria-label="Next">&gt;</button>
   `;
   document.body.appendChild(lightbox);
@@ -865,6 +869,16 @@ if (hasLightboxTargets) {
   const closeBtn = lightbox.querySelector('.lightbox-close');
   const prevBtn = lightbox.querySelector('.lightbox-prev');
   const nextBtn = lightbox.querySelector('.lightbox-next');
+  const infoBtn = lightbox.querySelector('.lightbox-info');
+  const phoneViewer = window.matchMedia(
+    '(max-width: 700px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)'
+  );
+  let previousFocus = null;
+
+  function setDetailsOpen(open) {
+    lightbox.classList.toggle('show-details', open);
+    infoBtn.setAttribute('aria-expanded', String(open));
+  }
   let currentIndex = 0;
   let galleryImages = [];
 
@@ -900,7 +914,11 @@ if (hasLightboxTargets) {
     const exifLabel = formatExposureData(getExifForImage(target));
     lightboxCaption.innerHTML = '';
     lightboxCaption.appendChild(buildFieldLog(captionText, exifLabel));
-    lightboxCaption.classList.toggle('is-empty', !captionText && !exifLabel);
+    const hasDetails = Boolean(captionText || exifLabel);
+    lightboxCaption.classList.toggle('is-empty', !hasDetails);
+    if (!hasDetails && document.activeElement === infoBtn) closeBtn.focus({ preventScroll: true });
+    infoBtn.hidden = !hasDetails;
+    if (!hasDetails) setDetailsOpen(false);
 
     lightboxCurrent.textContent = pad(currentIndex + 1, galleryImages.length);
     lightboxTotal.textContent = galleryImages.length;
@@ -914,12 +932,28 @@ if (hasLightboxTargets) {
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll', 'lightbox-open');
+    setDetailsOpen(false);
+    if (phoneViewer.matches) {
+      previousFocus = document.activeElement;
+      document.documentElement.classList.add('phone-lightbox-open');
+      lightbox.setAttribute('aria-modal', 'true');
+      closeBtn.focus({ preventScroll: true });
+    }
   }
 
   function closeLightbox() {
     lightbox.classList.remove('is-open');
-    lightbox.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll', 'lightbox-open');
+    document.documentElement.classList.remove('phone-lightbox-open');
+    if (lightbox.hasAttribute('aria-modal')) {
+      lightbox.removeAttribute('aria-modal');
+      if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
+      if (lightbox.contains(document.activeElement)) document.activeElement.blur();
+    }
+    lightbox.setAttribute('aria-hidden', 'true');
+    setDetailsOpen(false);
+    resetTouch();
+    previousFocus = null;
   }
 
   function stepLightbox(delta) {
@@ -962,6 +996,9 @@ if (hasLightboxTargets) {
   );
 
   closeBtn.addEventListener('click', closeLightbox);
+  infoBtn.addEventListener('click', () => {
+    setDetailsOpen(infoBtn.getAttribute('aria-expanded') !== 'true');
+  });
   prevBtn.addEventListener('click', () => stepLightbox(-1));
   nextBtn.addEventListener('click', () => stepLightbox(1));
 
@@ -971,8 +1008,18 @@ if (hasLightboxTargets) {
   let touchCurrentY = 0;
   let touchActive = false;
 
+  function resetTouch() {
+    touchActive = false;
+    lightboxImg.style.transition = '';
+    lightboxImg.style.transform = '';
+  }
+
   function onTouchStart(event) {
-    if (!lightbox.classList.contains('is-open')) return;
+    if (!lightbox.classList.contains('is-open') || event.touches.length !== 1 ||
+        (phoneViewer.matches && window.visualViewport?.scale > 1.01)) {
+      resetTouch();
+      return;
+    }
     const touch = event.touches[0];
     touchStartX = touch.clientX;
     touchStartY = touch.clientY;
@@ -984,6 +1031,10 @@ if (hasLightboxTargets) {
 
   function onTouchMove(event) {
     if (!touchActive || !lightbox.classList.contains('is-open')) return;
+    if (event.touches.length !== 1) {
+      resetTouch();
+      return;
+    }
     const touch = event.touches[0];
     touchCurrentX = touch.clientX;
     touchCurrentY = touch.clientY;
@@ -999,9 +1050,7 @@ if (hasLightboxTargets) {
     const touch = event.changedTouches[0];
     const deltaX = touch.clientX - touchStartX;
     const deltaY = touch.clientY - touchStartY;
-    touchActive = false;
-    lightboxImg.style.transition = '';
-    lightboxImg.style.transform = '';
+    resetTouch();
 
     if (Math.abs(deltaX) > 50 && Math.abs(deltaY) < 40) {
       if (deltaX > 0) {
@@ -1009,7 +1058,7 @@ if (hasLightboxTargets) {
       } else {
         stepLightbox(1);
       }
-    } else if (Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8) {
+    } else if (!phoneViewer.matches && Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8) {
       stepLightbox(1);
     }
   }
@@ -1022,6 +1071,16 @@ if (hasLightboxTargets) {
 
   document.addEventListener('keydown', event => {
     if (!lightbox.classList.contains('is-open')) return;
+    if (event.key === 'Tab' && lightbox.hasAttribute('aria-modal')) {
+      const controls = [closeBtn, infoBtn, prevBtn, nextBtn].filter(button => !button.hidden && button.offsetWidth);
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const active = document.activeElement;
+      if (!controls.includes(active) || (event.shiftKey ? active === first : active === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus({ preventScroll: true });
+      }
+    }
     if (event.key === 'Escape') closeLightbox();
     if (event.key === 'ArrowLeft') stepLightbox(-1);
     if (event.key === 'ArrowRight') stepLightbox(1);
@@ -1030,4 +1089,5 @@ if (hasLightboxTargets) {
   lightboxImg.addEventListener('touchstart', onTouchStart, { passive: true });
   lightboxImg.addEventListener('touchmove', onTouchMove, { passive: true });
   lightboxImg.addEventListener('touchend', onTouchEnd);
+  lightboxImg.addEventListener('touchcancel', resetTouch);
 }
