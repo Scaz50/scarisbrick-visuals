@@ -20,6 +20,10 @@ This will:
 - Update the homepage nav + portfolio sections in `index.html`
 - Write `data/images.json` (image index used for future automation)
 
+## Latest Uploads
+
+The Latest Uploads gallery shows up to 50 public photos in order of addition to the site, not capture date. The builder appends newly imported image paths to data/upload-order.json, which is kept oldest first. Include that file whenever you commit a gallery rebuild with new photos. Existing photos do not move when their captions, tags, or web copies change. Photos within the same import have a stable order; older uploads remain in their other galleries.
+
 ## Responsive images
 
 The builder uses `data/responsive-images.json` to retain the WebP copies for

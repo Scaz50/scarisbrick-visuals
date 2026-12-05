@@ -9,6 +9,12 @@ const exifPath = path.join(dataDir, 'exif.json');
 const captionsPath = path.join(dataDir, 'captions.json');
 const galleryMetaPath = path.join(dataDir, 'gallery-meta.json');
 const imagesIndexPath = path.join(dataDir, 'images.json');
+const uploadOrderPath = path.join(dataDir, 'upload-order.json');
+const latestUploadsKey = '__latest_uploads__';
+const latestUploadsMeta = {
+  title: 'Latest Uploads', slug: 'latest-uploads', order: -1,
+  description: 'The 50 photos most recently added to the site, newest uploads first.'
+};
 const responsivePath = path.join(dataDir, 'responsive-images.json');
 const galleryTemplatePath = path.join(__dirname, 'templates', 'gallery.html');
 const indexPath = path.join(root, 'index.html');
@@ -230,7 +236,7 @@ const defaultAllTagKey = normalizeTagKey('All');
 const seedTagsFromGalleryFiles = () => {
   const galleryFiles = fs
     .readdirSync(root)
-    .filter(file => file.toLowerCase().endsWith('-gallery.html'));
+    .filter(file => file.toLowerCase().endsWith('-gallery.html') && file.toLowerCase() !== 'latest-uploads-gallery.html');
   galleryFiles.forEach(file => {
     if (hasGlobalTags) return;
     if (tagOverrides.has(file)) return;
@@ -352,6 +358,29 @@ const allPhotosKey = '__all__';
 const allPhotosImages = images.filter(item => !item.tagKeys.includes(EXCLUDE_TAG));
 imagesByTag.set(allPhotosKey, allPhotosImages);
 
+// Keep a persistent, oldest-first list so retagging or re-encoding will never
+// promote an existing photo. Only the display view excludes hidden photos.
+if (fs.existsSync(uploadOrderPath)) {
+  const previous = readJson(uploadOrderPath, []);
+  if (!Array.isArray(previous) || previous.some(src => typeof src !== 'string' ||
+      !src.startsWith('images/') || !/.(?:jpe?g|png)$/i.test(src) ||
+      normalizeImagePath(src).split('/').some(part => part === '..' || part === '.'))) {
+    throw new Error('Invalid photo upload-order file.');
+  }
+  const order = new Map(previous.map((src, index) => [normalizeImagePath(src), index]));
+  if (order.size !== previous.length) throw new Error('Duplicate paths in photo upload order.');
+  const next = [...previous];
+  for (const item of images) {
+    if (!order.has(item.normalized)) {
+      order.set(item.normalized, next.length);
+      next.push(item.src);
+    }
+  }
+  if (next.length !== previous.length) writeJson(uploadOrderPath, next);
+  const latest = [...allPhotosImages].sort((a, b) => order.get(b.normalized) - order.get(a.normalized));
+  if (latest.length) imagesByTag.set(latestUploadsKey, dedupeByFilename(latest).slice(0, 50));
+}
+
 writeJson(imagesIndexPath, images);
 
 const tagEntries = Array.from(imagesByTag.keys())
@@ -359,7 +388,7 @@ const tagEntries = Array.from(imagesByTag.keys())
   .filter(key => key !== defaultAllTagKey)
   .filter(key => key === allPhotosKey || key !== allPhotosTagKey)
   .map(key => {
-    const meta = key === allPhotosKey ? allPhotosMeta : galleryMetaByKey.get(key) || {};
+    const meta = key === latestUploadsKey ? latestUploadsMeta : key === allPhotosKey ? allPhotosMeta : galleryMetaByKey.get(key) || {};
     const label = meta.title || tagLabelByKey.get(key) || key;
     const slug = meta.slug || slugify(label);
     return {
@@ -373,6 +402,7 @@ const tagEntries = Array.from(imagesByTag.keys())
     };
   })
   .filter(entry => !entry.hidden)
+  .filter(entry => entry.key === latestUploadsKey || entry.slug !== latestUploadsMeta.slug || !imagesByTag.has(latestUploadsKey))
   .sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
 
 const exifByPath = new Map();

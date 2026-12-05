@@ -99,3 +99,25 @@ test('Without a responsive manifest, the builder still supports ordinary JPEG-on
   assert.equal(r.status, 0, r.stderr);
   assert.doesNotMatch(read('all-photos-gallery.html'), /srcset=/);
 });
+
+test('Latest Uploads uses persisted addition order, caps at 50 and does not move edited photos', t => {
+  const {root, build, read}=createFixture(t);
+  const save=(f,x)=>fs.writeFileSync(path.join(root,f), JSON.stringify(x));
+  const paths=Array.from({length:52},(_,i)=>'images/archive-'+String(i).padStart(2,'0')+'.jpg');
+  const pic='images/new-old-capture.jpg';
+  const use=all=>{all.forEach(f=>fs.writeFileSync(path.join(root,f),'fixture'));
+    save('data/exif.json', all.map(f=>({SourceFile:f,DateTimeOriginal:f===pic?'2001-11-11':'2026-11-11'})));};
+  save('data/upload-order.json',paths);
+  use(paths);
+  assert.equal(build().status,0);
+  const imgs=()=>Array.from(read('latest-uploads-gallery.html').matchAll(/<img src="([^"]+)"/g),x=>x[1]);
+  assert.deepEqual(imgs(),paths.slice(2).reverse());
+  use([...paths].reverse().concat(pic));
+  assert.equal(build().status,0);
+  assert.deepEqual(imgs(),[pic,...paths.slice(3).reverse()]);
+  assert.deepEqual(JSON.parse(read('data/upload-order.json')),[...paths,pic]);
+  save('data/captions.json',{[paths[0]]:'An edited caption'});
+  assert.equal(build().status,0);
+  assert.deepEqual(imgs(),[pic,...paths.slice(3).reverse()]);
+  assert.match(read('index.html'),/href="latest-uploads-gallery.html"/);
+});
