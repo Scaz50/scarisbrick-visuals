@@ -19,7 +19,7 @@ if (-not (Test-Path $tagsDir)) {
 
 $exifToolScript = Join-Path $root 'scripts\\extract-exiftool.ps1'
 $exifScript = Join-Path $root 'scripts\\extract-exif.ps1'
-if (Test-Path $exifToolScript) {
+if ((Test-Path $exifToolScript) -and (Test-Path (Join-Path $root 'path/exiftool-13.45_64/exiftool.exe'))) {
   & $exifToolScript
 } elseif (Test-Path $exifScript) {
   & $exifScript

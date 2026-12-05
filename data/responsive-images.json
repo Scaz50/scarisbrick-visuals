@@ -138,5 +138,887 @@
         "width": 2048
       }
     ]
+  },
+  "images/battle-hastings-oct-26-sussex-10-fli06t.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-8906fceb866d04a9-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-8906fceb866d04a9-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-8906fceb866d04a9-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-12-1dq8cb8.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-0ff91ca3361d0715-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-0ff91ca3361d0715-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-0ff91ca3361d0715-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-13-u6xyr3.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-ab94ffef8e2cb1d6-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-ab94ffef8e2cb1d6-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-ab94ffef8e2cb1d6-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-14-zpysoz.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-fdaa9b488778856c-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-fdaa9b488778856c-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-fdaa9b488778856c-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-16-1ucqjcm.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-2a89a079ed737d1b-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-2a89a079ed737d1b-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-2a89a079ed737d1b-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-17-1oemt4p.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-a0fff3898a853ae8-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-a0fff3898a853ae8-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-a0fff3898a853ae8-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-18-8atb02.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-ab1b438262cf0f6c-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-ab1b438262cf0f6c-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-ab1b438262cf0f6c-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-1lb1qe9.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-cdafa2b1c9999a3d-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-cdafa2b1c9999a3d-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-cdafa2b1c9999a3d-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-4-1hrqddb.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-21ca951fb3f12bef-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-21ca951fb3f12bef-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-21ca951fb3f12bef-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-5-1qnnbxz.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-984cdeac5d04ebe5-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-984cdeac5d04ebe5-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-984cdeac5d04ebe5-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-6-1gmlalh.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-857c3f948d4cbfe3-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-857c3f948d4cbfe3-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-857c3f948d4cbfe3-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-7-sleeku.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-0e38feb366ff3f8e-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-0e38feb366ff3f8e-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-0e38feb366ff3f8e-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/battle-hastings-oct-26-sussex-8-k5kbl7.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-b5375cf27b9c23f3-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-b5375cf27b9c23f3-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-b5375cf27b9c23f3-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/peak-district-oct-26-foggy-woodland-2-15xdznk.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-a1342023d63baab6-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-a1342023d63baab6-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-a1342023d63baab6-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/peak-district-oct-26-foggy-woodland-4-1bishze.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-db1a13fd7e642e2d-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-db1a13fd7e642e2d-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-db1a13fd7e642e2d-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/peak-district-oct-26-foggy-woodland-5-m1fzj4.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-94e7627cdda44dbc-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-94e7627cdda44dbc-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-94e7627cdda44dbc-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/peak-district-oct-26-foggy-woodland-6-1qdqz12.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-5e6fca153245bbc3-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-5e6fca153245bbc3-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-5e6fca153245bbc3-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/peak-district-oct-26-foggy-woodland-7-1iwx1lt.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-8f88c0344f45fd77-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-8f88c0344f45fd77-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-8f88c0344f45fd77-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-10-29njhd.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-0719b94bcdc37997-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-0719b94bcdc37997-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-0719b94bcdc37997-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-11-1eq6wnw.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-f2e96e7f182cd5d0-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-f2e96e7f182cd5d0-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-f2e96e7f182cd5d0-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-12-pgrcyq.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-550486225f72403e-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-550486225f72403e-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-550486225f72403e-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-13-1334j6z.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-abee14dfe2fb7805-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-abee14dfe2fb7805-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-abee14dfe2fb7805-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-14-3ooeet.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-fb327e5f05070c75-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-fb327e5f05070c75-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-fb327e5f05070c75-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-15-isvs0g.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-21b14ceae5592cd6-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-21b14ceae5592cd6-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-21b14ceae5592cd6-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-16-kw7wnt.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-a4fb305682288692-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-a4fb305682288692-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-a4fb305682288692-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-17-zh75oj.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-21cebf5979e715a3-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-21cebf5979e715a3-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-21cebf5979e715a3-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-18-1rge1ki.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-53ef87cbedd115dc-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-53ef87cbedd115dc-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-53ef87cbedd115dc-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-19-1miq6z9.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-a66d6e96c07cbcf3-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-a66d6e96c07cbcf3-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-a66d6e96c07cbcf3-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-2-5itbsh.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-714dfac86dc55b3a-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-714dfac86dc55b3a-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-714dfac86dc55b3a-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-20-1azge6g.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-1b409643ea0645d3-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-1b409643ea0645d3-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-1b409643ea0645d3-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-21-1spcixj.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-b671ce25b2ded53e-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-b671ce25b2ded53e-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-b671ce25b2ded53e-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-22-129zosj.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-18eecc8e0c81205a-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-18eecc8e0c81205a-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-18eecc8e0c81205a-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-23-1bd93u2.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-ee64c84671b3823e-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-ee64c84671b3823e-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-ee64c84671b3823e-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-24-ojwp6.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-38c21d1d9649cd02-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-38c21d1d9649cd02-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-38c21d1d9649cd02-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-3-1bkin8p.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-e1542387e07eef40-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-e1542387e07eef40-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-e1542387e07eef40-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-4-16bq1ya.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-19adc4fd4f61cbf9-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-19adc4fd4f61cbf9-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-19adc4fd4f61cbf9-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-5-1a0w78m.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-cdc8d0dd934489c3-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-cdc8d0dd934489c3-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-cdc8d0dd934489c3-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-6-p8pl27.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-7c6332eb8b2b14d1-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-7c6332eb8b2b14d1-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-7c6332eb8b2b14d1-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-7-1lsyjgi.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-d90e1a2e41bc1e67-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-d90e1a2e41bc1e67-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-d90e1a2e41bc1e67-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-8-1yvr0sr.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-c56f713dcd3ac05a-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-c56f713dcd3ac05a-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-c56f713dcd3ac05a-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-9-31kdir.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-5cce394c9a68cefc-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-5cce394c9a68cefc-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-5cce394c9a68cefc-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
+  },
+  "images/scotland-nov-26-scotland-tour-a85416.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/shoot-6e885e8765b63847-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/shoot-6e885e8765b63847-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/shoot-6e885e8765b63847-2048.webp",
+        "width": 2048
+      }
+    ],
+    "source": "web-only"
   }
 }

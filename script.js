@@ -307,7 +307,7 @@ function initExifFilters(data) {
 }
 
 // Load EXIF data for captions and lens filtering.
-const EXIF_DATA_URL = 'data/exif.json?v=20260614';
+const EXIF_DATA_URL = 'data/exif.json?v=20261205-public';
 fetch(EXIF_DATA_URL)
   .then(response => {
     if (!response.ok) {

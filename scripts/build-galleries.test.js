@@ -44,7 +44,7 @@ function createFixture(t) {
     'Peak District': { cover: 'images/Winnats%20Pass.jpg' }
   });
   json('data/exif.json', [filename, staged].map(file => ({
-    SourceFile: 'C:/repository/images/' + file,
+    SourceFile: (file === staged ? 'images/' : 'C:/repository/images/') + file,
     ImageWidth: 5000, ImageHeight: 2600,
     DateTimeOriginal: '2026:11:11 08:02:00'
   })), true);

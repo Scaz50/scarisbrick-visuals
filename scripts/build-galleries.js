@@ -316,8 +316,8 @@ exifData.forEach(entry => {
   if (!entry || entry.Error || !entry.SourceFile) return;
   const source = String(entry.SourceFile).replace(/\\/g, '/');
   const index = source.toLowerCase().lastIndexOf('/images/');
-  if (index === -1) return;
-  const relative = source.slice(index + 1);
+  const relative = index >= 0 ? source.slice(index + 1) : source;
+  if (!relative.startsWith('images/') || relative.split('/').some(part => !part || part === '.' || part === '..')) return;
   const absolutePath = path.join(root, relative);
   if (!fs.existsSync(absolutePath)) return;
   const normalized = normalizeImagePath(relative);

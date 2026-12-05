@@ -102,67 +102,21 @@ $results = @()
 foreach ($file in $files) {
   try {
     $image = [System.Drawing.Image]::FromFile($file.FullName)
-    $tags = @()
     $tagMap = @{}
-
     foreach ($item in $image.PropertyItems) {
-      $value = Read-ExifValue -Item $item
       $name = $tagNames[$item.Id]
-      $tags += [pscustomobject]@{
-        id = ('0x{0:X4}' -f $item.Id)
-        name = $name
-        type = $item.Type
-        value = $value
-      }
-      if ($name) {
-        $tagMap[$name] = $value
-      }
+      if ($name) { $tagMap[$name] = Read-ExifValue -Item $item }
     }
-
-    $exposureSeconds = $null
-    if ($tagMap.ExposureTime) {
-      $exposureSeconds = [double]$tagMap.ExposureTime
-    }
-
-    $fNumber = $null
-    if ($tagMap.FNumber) {
-      $fNumber = [double]$tagMap.FNumber
-    }
-
-    $focalLength = $null
-    if ($tagMap.FocalLength) {
-      $focalLength = [double]$tagMap.FocalLength
-    }
-
-    $iso = $null
-    if ($tagMap.ISOSpeedRatings) {
-      $iso = [int]$tagMap.ISOSpeedRatings
-    }
-
     $relative = $file.FullName.Substring($root.Path.Length + 1).Replace('\', '/')
-
     $results += [pscustomobject]@{
-      file = $relative
-      width = $image.Width
-      height = $image.Height
-      exif = $tagMap
-      tags = $tags
-      normalized = @{
-        make = $tagMap.Make
-        model = $tagMap.Model
-        lensModel = $tagMap.LensModel
-        dateTimeOriginal = $tagMap.DateTimeOriginal
-        exposureTimeSeconds = $exposureSeconds
-        fNumber = $fNumber
-        iso = $iso
-        focalLength = $focalLength
-      }
+      SourceFile = $relative; ImageWidth = $image.Width; ImageHeight = $image.Height
+      Make = $tagMap.Make; Model = $tagMap.Model; LensModel = $tagMap.LensModel
+      DateTimeOriginal = $tagMap.DateTimeOriginal; CreateDate = $tagMap.DateTime
+      ExposureTime = $tagMap.ExposureTime; FNumber = $tagMap.FNumber
+      ISO = $tagMap.ISOSpeedRatings; FocalLength = $tagMap.FocalLength
     }
   } catch {
-    $results += [pscustomobject]@{
-      file = $file.FullName.Substring($root.Path.Length + 1).Replace('\', '/')
-      error = $_.Exception.Message
-    }
+    Write-Warning "Skipped unreadable image: $($file.Name)"
   } finally {
     if ($image) {
       $image.Dispose()
@@ -170,5 +124,6 @@ foreach ($file in $files) {
   }
 }
 
-$results | ConvertTo-Json -Depth 6 | Set-Content -Path $outputFile
-Write-Host "Wrote $($results.Count) records to $outputFile"
+$OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+ConvertTo-Json -InputObject @($results) -Depth 4 -Compress | & node (Join-Path $root 'scripts/public-exif.js') --stdin
+if ($LASTEXITCODE -ne 0) { throw 'Could not write the public photo index.' }

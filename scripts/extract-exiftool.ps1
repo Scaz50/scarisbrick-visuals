@@ -18,8 +18,5 @@ if (-not (Test-Path $outputDir)) {
   New-Item -Path $outputDir -ItemType Directory | Out-Null
 }
 
-$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-$json = & $exiftool -json -n -r -ext jpg -ext jpeg -ext png $imagesPath
-[System.IO.File]::WriteAllText($outputFile, $json, $utf8NoBom)
-
-Write-Host "Wrote EXIF data to $outputFile"
+& node (Join-Path $root 'scripts/public-exif.js') --scan $exiftool
+if ($LASTEXITCODE -ne 0) { throw 'Could not write the public photo index.' }
