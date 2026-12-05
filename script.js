@@ -910,11 +910,33 @@ if (hasLightboxTargets) {
 
   const pad = (value, total) => String(value).padStart(String(total).length, '0');
 
+  function setSlideSource(slide, target) {
+    const src = getImageSrcKey(target);
+    const srcset = target.dataset.viewSrcset || '';
+    if (slide.getAttribute('src') === src && (slide.getAttribute('srcset') || '') === srcset) {
+      return false;
+    }
+    if (srcset) {
+      // Match the uncropped photo, not the black bars around it.
+      const aspect = Number(target.getAttribute('width')) / Number(target.getAttribute('height'));
+      const heightWidth = Number.isFinite(aspect) && aspect > 0 ? aspect : 1.5;
+      const mobile = `min(100vw, ${(heightWidth * 100).toFixed(2)}vh)`;
+      const desktop = maxHeight => `min(92vw, ${(heightWidth * maxHeight).toFixed(2)}vh)`;
+      slide.sizes = `(max-width: 700px) ${mobile}, ` +
+        `(max-height: 500px) and (orientation: landscape) and (pointer: coarse) ${mobile}, ` +
+        `(max-height: 500px) ${desktop(68)}, ${desktop(82)}`;
+      slide.srcset = srcset;
+    } else {
+      slide.removeAttribute('srcset');
+      slide.removeAttribute('sizes');
+    }
+    slide.src = src;
+    return true;
+  }
+
   const setLightboxContent = target => {
-    const fullSrc = target.getAttribute('data-full') || target.getAttribute('src');
-    const alt = target.getAttribute('alt') || 'Gallery image';
-    if (lightboxImg.getAttribute('src') !== fullSrc) lightboxImg.setAttribute('src', fullSrc);
-    lightboxImg.setAttribute('alt', alt);
+    if (setSlideSource(lightboxImg, target)) photoReady.delete(lightboxImg);
+    lightboxImg.alt = target.getAttribute('alt') || 'Gallery image';
 
     const captionText = getCaptionForImage(target);
     const exifLabel = formatExposureData(getExifForImage(target));
@@ -961,7 +983,13 @@ if (hasLightboxTargets) {
     setDetailsOpen(false);
     resetTouch();
     cancelSwipe();
-    for (const slide of [previousPhoto, nextPhoto]) slide?.removeAttribute('src');
+    for (const slide of [previousPhoto, nextPhoto]) {
+      if (!slide) continue;
+      slide.removeAttribute('srcset');
+      slide.removeAttribute('sizes');
+      slide.removeAttribute('src');
+      photoReady.delete(slide);
+    }
     previousFocus = null;
   }
 
@@ -1042,10 +1070,8 @@ if (hasLightboxTargets) {
   }
 
   function preloadPhoto(slide, index) {
-    const src = getImageSrcKey(galleryImages[wrapIndex(index)]);
-    if (slide.getAttribute('src') === src) return;
-    slide.src = src;
-    // Decode before bringing an adjacent full-resolution photograph into view.
+    if (!setSlideSource(slide, galleryImages[wrapIndex(index)])) return;
+    // Decode the chosen size before bringing the adjacent photograph into view.
     const state = { ready: false };
     state.decoded = slide.decode().then(() => (state.ready = true), () => false);
     photoReady.set(slide, state);
