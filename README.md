@@ -20,6 +20,22 @@ This will:
 - Update the homepage nav + portfolio sections in `index.html`
 - Write `data/images.json` (image index used for future automation)
 
+## Responsive images
+
+The builder uses `data/responsive-images.json` to retain the WebP copies for
+the Chicago photos and the Winnats Pass panorama. Rebuilding galleries keeps
+the original JPEG as the fallback and metadata key, adds the correct smaller
+copies to the grid and full-screen viewer, and uses the smallest copy for
+homepage previews. This works wherever those photos appear, including newly
+tagged galleries. Other photos use their normal original image.
+
+When adding optimised photos, put their WebP files in `images/responsive/` and
+add the original path, `gridWidths` and matching width/filename variants to
+the manifest. The build checks that configured variants exist. It does not
+create them automatically.
+
+Run the rebuild regression check with `node --test scripts/build-galleries.test.js`.
+
 ## When You Start Tagging
 
 1) Add categories in the in-browser tag editor.

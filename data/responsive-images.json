@@ -1,0 +1,142 @@
+{
+  "images/Chi%20Town%20(2%20of%2023).jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/chicago-1-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/chicago-1-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/chicago-1-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "images/Chi%20Town%20(20%20of%2023).jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/chicago-2-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/chicago-2-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/chicago-2-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "images/Chi%20Town%20(22%20of%2023).jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/chicago-3-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/chicago-3-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/chicago-3-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "images/Chi%20Town%20(3%20of%2023).jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/chicago-4-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/chicago-4-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/chicago-4-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "images/Chi%20Town%20(5%20of%2023).jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/chicago-5-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/chicago-5-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/chicago-5-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "images/Chicago%20Sign%20(1%20of%201).jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/chicago-6-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/chicago-6-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/chicago-6-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "images/hero.jpeg.jpg": {
+    "gridWidths": [
+      768,
+      1280
+    ],
+    "variants": [
+      {
+        "src": "images/responsive/peak-district-panorama-768.webp",
+        "width": 768
+      },
+      {
+        "src": "images/responsive/peak-district-panorama-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "images/responsive/peak-district-panorama-2048.webp",
+        "width": 2048
+      }
+    ]
+  }
+}

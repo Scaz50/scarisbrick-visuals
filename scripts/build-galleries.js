@@ -9,6 +9,7 @@ const exifPath = path.join(dataDir, 'exif.json');
 const captionsPath = path.join(dataDir, 'captions.json');
 const galleryMetaPath = path.join(dataDir, 'gallery-meta.json');
 const imagesIndexPath = path.join(dataDir, 'images.json');
+const responsivePath = path.join(dataDir, 'responsive-images.json');
 const galleryTemplatePath = path.join(__dirname, 'templates', 'gallery.html');
 const indexPath = path.join(root, 'index.html');
 
@@ -16,7 +17,8 @@ const GA_ID = 'G-WDYT5EG89R';
 
 const readJson = (filePath, fallback) => {
   if (!fs.existsSync(filePath)) return fallback;
-  const raw = fs.readFileSync(filePath, 'utf8');
+  // PowerShell can emit a BOM when refreshing metadata on Windows.
+  const raw = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
   if (!raw.trim()) return fallback;
   return JSON.parse(raw);
 };
@@ -122,14 +124,63 @@ const galleryMetaRaw = readJson(galleryMetaPath, {});
 const galleryTemplate = fs.readFileSync(galleryTemplatePath, 'utf8');
 const indexHtml = fs.readFileSync(indexPath, 'utf8');
 
-const captionsByPath = {};
-Object.keys(captionsRaw || {}).forEach(pageKey => {
-  const pageEntries = captionsRaw[pageKey] || {};
-  Object.keys(pageEntries).forEach(imagePath => {
-    const normalized = normalizeImagePath(imagePath);
-    if (normalized) captionsByPath[normalized] = pageEntries[imagePath];
-  });
+const captionsByPath = new Map();
+const addCaption = (src, caption) => {
+  if (typeof caption !== 'string') return;
+  const key = normalizeImagePath(src);
+  if (key.startsWith('images/')) captionsByPath.set(key, caption);
+};
+// Current imports save a flat map; older gallery exports may group captions by page.
+Object.entries(captionsRaw).forEach(([key, value]) => {
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    Object.entries(value).forEach(([src, caption]) => addCaption(src, caption));
+  }
 });
+Object.entries(captionsRaw).forEach(([src, caption]) => addCaption(src, caption));
+
+const gridSizes = '(max-width: 840px) calc(100vw - 36px), (max-width: 1200px) 47vw, 380px';
+const responsiveImages = new Map();
+const manifest = readJson(responsivePath, {});
+if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
+  throw new Error('Invalid responsive image manifest.');
+}
+for (const [original, config] of Object.entries(manifest)) {
+  const key = normalizeImagePath(original);
+  if (!key.startsWith('images/') || responsiveImages.has(key) ||
+      !Array.isArray(config?.variants) || !config.variants.length ||
+      !Array.isArray(config?.gridWidths) || !config.gridWidths.length) {
+    throw new Error(`Invalid responsive image entry: ${original}`);
+  }
+  const variants = new Map();
+  for (const variant of config.variants) {
+    const { width, src } = variant || {};
+    if (!Number.isSafeInteger(width) || width <= 0 || variants.has(width) ||
+        typeof src !== 'string' || !/^images\/responsive\/[a-z0-9-]+\.webp$/.test(src) ||
+        !fs.statSync(path.join(root, src), { throwIfNoEntry: false })?.isFile()) {
+      throw new Error(`Missing or invalid WebP variant for ${original}: ${src}`);
+    }
+    variants.set(width, src);
+  }
+  const gridWidths = new Set(config.gridWidths);
+  if (gridWidths.size !== config.gridWidths.length || [...gridWidths].some(width => !variants.has(width))) {
+    throw new Error(`Invalid gallery widths for ${original}`);
+  }
+  const ordered = [...variants].sort(([a], [b]) => a - b);
+  const toSrcset = entries => entries.map(([width, src]) => `${src} ${width}w`).join(', ');
+  responsiveImages.set(key, {
+    grid: toSrcset(ordered.filter(([width]) => gridWidths.has(width))),
+    viewer: toSrcset(ordered),
+    preview: ordered[0][1]
+  });
+}
+
+const responsiveAttributes = item => {
+  const entry = responsiveImages.get(item.normalized);
+  if (!entry) return '';
+  return ` srcset="${escapeHtml(entry.grid)}" sizes="${gridSizes}" data-view-srcset="${escapeHtml(entry.viewer)}"`;
+};
+
+const previewSource = src => responsiveImages.get(normalizeImagePath(src))?.preview || src;
 
 const tagLabelByKey = new Map();
 const tagsByImage = new Map();
@@ -274,7 +325,7 @@ exifData.forEach(entry => {
   const src = encodePath(relative);
   const tagKeys = Array.from(tagsByImage.get(normalized) || []);
   const tagLabels = tagKeys.map(key => tagLabelByKey.get(key) || key);
-  const caption = captionsByPath[normalized] || '';
+  const caption = captionsByPath.get(normalized) || '';
 
   const record = {
     src,
@@ -352,7 +403,7 @@ const buildGalleryImages = (tag, items) =>
       const exif = exifByPath.get(item.normalized);
       const dimensions = getExifDimensions(exif);
       const sizeAttrs = dimensions ? ` width="${dimensions.width}" height="${dimensions.height}"` : '';
-      return `            <img src="${item.src}" alt="${escapeHtml(altText)}" loading="lazy" decoding="async"${fetchPriority}${sizeAttrs}>`;
+      return `            <img src="${item.src}"${responsiveAttributes(item)} alt="${escapeHtml(altText)}" loading="lazy" decoding="async"${fetchPriority}${sizeAttrs}>`;
     })
     .join('\n');
 
@@ -376,13 +427,13 @@ const buildPortfolioCards = () =>
       const items = dedupeByFilename(imagesByTag.get(tag.key) || []);
       if (items.length === 0) return '';
       const cover = tag.cover && srcExists(tag.cover) ? tag.cover : items[0].src;
-      const dataImages = items.map(item => item.src).join('|');
+      const dataImages = items.map(item => previewSource(item.src)).join('|');
       const description = tag.description || `A selection from the ${tag.label} gallery.`;
       const recordNumber = String(index + 1).padStart(2, '0');
       return [
         `            <article class="field-record" style="--reveal-index: ${index};">`,
         `                <a class="field-record__link" href="${tag.slug}-gallery.html" data-images="${dataImages}">`,
-        `                    <img src="${cover}" alt="${escapeHtml(tag.label)} preview" loading="lazy" decoding="async">`,
+        `                    <img src="${previewSource(cover)}" alt="${escapeHtml(tag.label)} preview" loading="lazy" decoding="async">`,
         '                </a>',
         `                <span class="field-record__index">${recordNumber} / ${tagEntries.length} &middot; ${items.length} Plates</span>`,
         `                <h3 class="field-record__title"><a href="${tag.slug}-gallery.html">${escapeHtml(tag.label)}</a></h3>`,
